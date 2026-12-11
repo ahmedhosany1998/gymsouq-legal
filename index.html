@@ -1,8 +1,267 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gym Souq</title>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.7;color:#111}a{color:#0a7d55}</style></head>
-<body><h1>Gym Souq - سوق أجهزة الجيم</h1>
-<ul><li><a href="privacy-policy.html">سياسة الخصوصية / Privacy Policy</a></li>
-<li><a href="delete-account.html">حذف الحساب / Delete account</a></li></ul>
-<p>للتواصل: <a href="mailto:gymsouq.app@gmail.com">gymsouq.app@gmail.com</a></p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym Souq — سوق أجهزة ومستلزمات الجيم في مصر</title>
+<meta name="description" content="Gym Souq: منصة B2B بتجمع الجيمات والموردين وفنيين الصيانة في مصر. طلبات أسعار من كذا مورد، ومقارنة عروض، وصيانة، ومن غير عمولة.">
+<meta name="theme-color" content="#0B0F13">
+<meta property="og:title" content="Gym Souq — سوق أجهزة الجيم في مصر">
+<meta property="og:description" content="الجيمات والموردين وفنيين الصيانة في مكان واحد، ومن غير عمولة.">
+<meta property="og:image" content="img/s3.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F13;--panel:#12171D;--panel2:#19202A;--line:#252E3A;--text:#F2F4F7;--muted:#9AA4B2;--lime:#D4FF3A;--blue:#2F6BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.en{display:none}html[lang=en] .ar{display:none}html[lang=en] .en{display:revert}
+html[lang=en] body{font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,15,19,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
+.brand img{width:32px;height:32px;border-radius:8px}.brand b{color:var(--lime)}
+.links{display:flex;gap:22px;color:var(--muted);font-size:15px;margin-inline-start:auto}
+.links a:hover{color:var(--text)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 20px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.15s}
+.btn.primary{background:var(--lime);color:#0B0F13;border-color:var(--lime)}
+.btn.primary:hover{filter:brightness(.95)}
+.btn.ghost:hover{border-color:var(--muted)}
+.lang{background:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+/* hero */
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;background:radial-gradient(closest-side,rgba(47,107,255,.28),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{color:var(--lime);font-weight:600;font-size:15px;letter-spacing:.2px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.2;font-weight:700;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{color:var(--muted);font-size:19px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.note{color:var(--muted);font-size:13px;margin-top:14px}
+.phone{justify-self:center;width:290px;border-radius:34px;padding:10px;background:#000;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px var(--panel)}
+.phone img{width:100%;display:block;border-radius:26px}
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--panel)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;color:var(--lime);line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+/* sections */
+section{padding:96px 0}
+.head{max-width:700px;margin-bottom:44px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;margin:10px 0 12px}
+.head p{color:var(--muted);font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{font-size:21px;margin:14px 0 10px}
+.card ul{list-style:none;color:var(--muted);font-size:15px;display:grid;gap:9px}
+.card li{padding-inline-start:20px;position:relative}
+.card li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);color:var(--lime);font-size:22px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.step{text-align:center}
+.step img{width:100%;max-width:220px;border-radius:20px;border:1px solid var(--line);display:block;margin:0 auto 16px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0B0F13;font-weight:700;font-family:"Space Grotesk",sans-serif;margin-bottom:8px}
+.step h4{font-size:17px}.step p{color:var(--muted);font-size:14px}
+/* partners */
+.partners{background:linear-gradient(180deg,var(--panel),var(--bg))}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(18,23,29,.6)}
+.pcard h4{font-size:18px;margin-bottom:6px}.pcard p{color:var(--muted);font-size:15px}
+.offer{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--lime);border-radius:22px;padding:30px;background:rgba(212,255,58,.04)}
+.offer h3{font-size:22px;margin-bottom:6px}.offer p{color:var(--muted)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.phase{padding:28px;border-inline-start:1px solid var(--line)}
+.phase:first-child{border-inline-start:0;background:rgba(212,255,58,.05)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.phase:first-child .tag{border-color:var(--lime);color:var(--lime)}
+.phase h4{font-size:20px;margin:12px 0 8px}.phase p{color:var(--muted);font-size:15px}
+/* contact */
+.contact{text-align:center}
+.contact .card{max-width:760px;margin:0 auto;padding:48px 32px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a:hover{color:var(--text)}
+@media (max-width:900px){
+ .links{display:none}
+ nav .wrap{gap:10px}
+ .brand{margin-inline-end:auto}
+ nav .btn{padding:8px 12px;font-size:13px}
+ .hero{padding:56px 0}
+ .hero .wrap,.grid3,.pgrid,.road,.offer{grid-template-columns:1fr}
+ .phone{width:250px}
+ .strip .wrap{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(3){border-inline-start:0}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .phase{border-inline-start:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}
+ section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#" dir="ltr"><img src="img/icon.png" alt="">Gym <b>Souq</b></a>
+  <div class="links">
+    <a href="#who"><span class="ar">لمين</span><span class="en">Who it's for</span></a>
+    <a href="#how"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></a>
+    <a href="#partners"><span class="ar">الشراكات</span><span class="en">Partnerships</span></a>
+    <a href="#roadmap"><span class="ar">خطتنا</span><span class="en">Roadmap</span></a>
+  </div>
+  <button class="lang" id="lang" type="button">English</button>
+  <a class="btn primary" href="app/"><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow"><span class="ar">منصة B2B لتجارة أجهزة الجيم في مصر</span><span class="en">The B2B marketplace for gym equipment in Egypt</span></div>
+    <h1><span class="ar">سوق واحد لكل <em>تجارة الجيم</em> في مصر</span><span class="en">One marketplace for the <em>gym equipment trade</em> in Egypt</span></h1>
+    <p class="lead"><span class="ar">Gym Souq بيجمع الجيمات والأندية والموردين وفنيين الصيانة في مكان واحد: الجيم يطلب سعر مرة واحدة، والعروض توصله من كذا مورد، ويقارن ويشتري ويلاقي فني لأجهزته. ومن غير أي عمولة.</span><span class="en">Gym Souq brings gyms, clubs, suppliers and maintenance technicians together. A gym asks for a price once, gets offers from several suppliers, compares, buys and finds a technician for its equipment. No commission.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="app/"><span class="ar">افتح التطبيق من المتصفح</span><span class="en">Open the web app</span></a>
+      <a class="btn ghost" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span></a>
+    </div>
+    <p class="note"><span class="ar">متاح دلوقتي على المتصفح وأندرويد (نسخة تجريبية)، والآيفون قريب.</span><span class="en">Available now on the web and Android (beta). iPhone coming soon.</span></p>
+  </div>
+  <div class="phone"><img src="img/s3.jpg" alt="Gym Souq app — product page with volume pricing"></div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <div class="stat"><b>0%</b><span class="ar">عمولة على أي صفقة</span><span class="en">commission on any deal</span></div>
+  <div class="stat"><b dir="ltr">1 → N</b><span class="ar">طلب سعر واحد، عروض من كذا مورد</span><span class="en">one request, offers from many suppliers</span></div>
+  <div class="stat"><b>4</b><span class="ar">أنواع حسابات: جيم، مورد، هجين، فني</span><span class="en">account types: gym, supplier, hybrid, technician</span></div>
+  <div class="stat"><b dir="ltr">AR · EN</b><span class="ar">عربي بالكامل، وإنجليزي</span><span class="en">fully Arabic, and English</span></div>
+</div></div>
+
+<section id="who"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow"><span class="ar">لمين</span><span class="en">Who it's for</span></div>
+    <h2><span class="ar">كل طرف في السوق ليه مكانه</span><span class="en">Every side of the market, in one place</span></h2>
+    <p><span class="ar">النهارده الشراء بيحصل في جروبات واتساب ومكالمات وأسعار مش واضحة. Gym Souq بيحوّلها لطلب واضح وعروض تتقارن وطلبات تتتابع.</span><span class="en">Today buying happens in WhatsApp groups, calls and unclear prices. Gym Souq turns it into a clear request, comparable offers and tracked orders.</span></p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="ico">🏋️</div>
+      <h3><span class="ar">الجيمات والأندية</span><span class="en">Gyms & clubs</span></h3>
+      <ul>
+        <li><span class="ar">كتالوج أجهزة بالتصنيف والماركة والحالة والسعر</span><span class="en">Catalog by category, brand, condition and price</span></li>
+        <li><span class="ar">طلب سعر واحد يروح لكذا مورد</span><span class="en">One price request to many suppliers</span></li>
+        <li><span class="ar">مقارنة العروض جنب بعض، ومتابعة الطلب لحد التسليم</span><span class="en">Side-by-side offers, orders tracked to delivery</span></li>
+        <li><span class="ar">سجل للأجهزة ومواعيد صيانتها</span><span class="en">Equipment log with service dates</span></li>
+      </ul></div>
+    <div class="card"><div class="ico">📦</div>
+      <h3><span class="ar">الموردين والتجار</span><span class="en">Suppliers & traders</span></h3>
+      <ul>
+        <li><span class="ar">اعرض منتجاتك ببلاش، من غير عمولة</span><span class="en">List products for free, no commission</span></li>
+        <li><span class="ar">أسعار جملة حسب الكمية وحد أدنى للطلب</span><span class="en">Volume price tiers and minimum order</span></li>
+        <li><span class="ar">طلبات أسعار من جيمات بتدوّر فعلاً</span><span class="en">Price requests from gyms actually buying</span></li>
+        <li><span class="ar">لوحة مبيعات وتقرير آخر السنة</span><span class="en">Sales dashboard and year-end report</span></li>
+      </ul></div>
+    <div class="card"><div class="ico">🔧</div>
+      <h3><span class="ar">فنيين الصيانة</span><span class="en">Maintenance technicians</span></h3>
+      <ul>
+        <li><span class="ar">ملف بالتخصصات والماركات والمحافظات</span><span class="en">Profile with skills, brands and governorates</span></li>
+        <li><span class="ar">طلبات صيانة قريبة منك وتبعت عرضك</span><span class="en">Nearby maintenance requests, send your offer</span></li>
+        <li><span class="ar">سمعة بتتبني من التقييمات</span><span class="en">Reputation built from ratings</span></li>
+        <li><span class="ar">مجتمع أسئلة وإجابات مع الجيمات</span><span class="en">Q&A community with gyms</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></div>
+    <h2><span class="ar">من الطلب للتسليم في 4 خطوات</span><span class="en">From request to delivery in 4 steps</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step"><img src="img/s4.jpg" alt="" loading="lazy"><span class="num">1</span><h4><span class="ar">اطلب سعر</span><span class="en">Request a price</span></h4><p><span class="ar">ضيف الأجهزة والكميات وابعت لكذا مورد</span><span class="en">Add items and quantities, send to many suppliers</span></p></div>
+    <div class="step"><img src="img/s5.jpg" alt="" loading="lazy"><span class="num">2</span><h4><span class="ar">قارن العروض</span><span class="en">Compare offers</span></h4><p><span class="ar">السعر والتسليم والتوصيل جنب بعض</span><span class="en">Price, delivery and shipping side by side</span></p></div>
+    <div class="step"><img src="img/s8.jpg" alt="" loading="lazy"><span class="num">3</span><h4><span class="ar">اتكلم مع المورد</span><span class="en">Talk to the supplier</span></h4><p><span class="ar">شات بالصور والفيديو والفويس</span><span class="en">Chat with photos, video and voice notes</span></p></div>
+    <div class="step"><img src="img/s6.jpg" alt="" loading="lazy"><span class="num">4</span><h4><span class="ar">تابع لحد ما يوصل</span><span class="en">Track to delivery</span></h4><p><span class="ar">حالة الطلب وفاتورة مبدئية PDF</span><span class="en">Order status and a proforma PDF</span></p></div>
+  </div>
+</div></section>
+
+<section id="partners" class="partners"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow"><span class="ar">الشراكات والرعاية</span><span class="en">Partnerships & sponsorship</span></div>
+    <h2><span class="ar">ابني مع Gym Souq سوق الجيم في مصر</span><span class="en">Build Egypt's gym market with Gym Souq</span></h2>
+    <p><span class="ar">بنجمع أصحاب القرار في الجيمات والموردين والفنيين في مكان واحد. لو شركتك بتخدم القطاع ده، في مكان ليك معانا.</span><span class="en">We bring decision-makers from gyms, suppliers and technicians together. If your company serves this sector, there is a place for you.</span></p>
+  </div>
+  <div class="pgrid">
+    <div class="pcard"><h4><span class="ar">الماركات والوكلاء</span><span class="en">Brands & distributors</span></h4><p><span class="ar">وصول مباشر لجيمات بتجهّز وبتجدد أجهزتها</span><span class="en">Direct reach to gyms equipping and upgrading</span></p></div>
+    <div class="pcard"><h4><span class="ar">التمويل والتقسيط</span><span class="en">Financing & instalments</span></h4><p><span class="ar">حلول تقسيط للجيمات على صفقات الأجهزة</span><span class="en">Instalment plans for gyms on equipment deals</span></p></div>
+    <div class="pcard"><h4><span class="ar">الشحن والتركيب</span><span class="en">Logistics & installation</span></h4><p><span class="ar">توصيل وتركيب الأجهزة التقيلة بعد كل صفقة</span><span class="en">Delivery and installation of heavy equipment after each deal</span></p></div>
+    <div class="pcard"><h4><span class="ar">مشغّلي الجيمات والاستشارات</span><span class="en">Gym operators & consultancies</span></h4><p><span class="ar">تجهيز جيمات جديدة وفروع من أول يوم</span><span class="en">Fitting out new gyms and branches from day one</span></p></div>
+    <div class="pcard"><h4><span class="ar">الفعاليات والمعارض</span><span class="en">Events & expos</span></h4><p><span class="ar">رعاية ومحتوى لمجتمع صناعة اللياقة</span><span class="en">Sponsorship and content for the fitness-trade community</span></p></div>
+    <div class="pcard"><h4><span class="ar">مراكز الصيانة</span><span class="en">Service centres</span></h4><p><span class="ar">طلبات صيانة من جيمات في كل محافظة</span><span class="en">Maintenance requests from gyms in every governorate</span></p></div>
+  </div>
+  <div class="offer">
+    <div>
+      <h3><span class="ar">عايز تبقى من أول الشركاء؟</span><span class="en">Want to be an early partner?</span></h3>
+      <p><span class="ar">ابعتلنا اسم الشركة ونوع الشراكة اللي في بالك، ونرجعلك خلال يومين شغل.</span><span class="en">Send us your company name and the partnership you have in mind; we reply within two working days.</span></p>
+    </div>
+    <a class="btn primary" href="mailto:gymsouq.app@gmail.com?subject=Gym%20Souq%20%E2%80%94%20Partnership"><span class="ar">كلّمنا للشراكات</span><span class="en">Contact partnerships</span></a>
+  </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow"><span class="ar">خطتنا</span><span class="en">Roadmap</span></div>
+    <h2><span class="ar">بنكبر خطوة بخطوة</span><span class="en">Growing step by step</span></h2>
+  </div>
+  <div class="road">
+    <div class="phase"><span class="tag"><span class="ar">دلوقتي · المرحلة A</span><span class="en">Now · Stage A</span></span>
+      <h4><span class="ar">مجتمع مجاني</span><span class="en">A free community</span></h4>
+      <p><span class="ar">نجمع الجيمات والموردين والفنيين، وكل حاجة ببلاش ومن غير عمولة. القاهرة والجيزة الأول.</span><span class="en">Gyms, suppliers and technicians together, everything free, no commission. Cairo and Giza first.</span></p></div>
+    <div class="phase"><span class="tag"><span class="ar">المرحلة B</span><span class="en">Stage B</span></span>
+      <h4><span class="ar">خدمات حوالين الصفقة</span><span class="en">Services around the deal</span></h4>
+      <p><span class="ar">صيانة مُدارة بفريق فنيين باسمنا، وخدمات اختيارية للموردين.</span><span class="en">Managed maintenance with our own technician team, and optional services for suppliers.</span></p></div>
+    <div class="phase"><span class="tag"><span class="ar">المرحلة C</span><span class="en">Stage C</span></span>
+      <h4><span class="ar">تمويل وشحن</span><span class="en">Financing & logistics</span></h4>
+      <p><span class="ar">تقسيط للجيمات، وشحن وتركيب متكامل، ومحافظات أكتر.</span><span class="en">Instalments for gyms, end-to-end delivery and installation, more governorates.</span></p></div>
+  </div>
+</div></section>
+
+<section class="contact" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2><span class="ar">جرّب Gym Souq النهارده</span><span class="en">Try Gym Souq today</span></h2>
+    <p class="lead" style="margin:0 auto"><span class="ar">افتحه من المتصفح على أي موبايل أو كمبيوتر، وسجّل كجيم أو مورد أو فني.</span><span class="en">Open it in any browser on phone or computer, and sign up as a gym, supplier or technician.</span></p>
+    <div class="cta">
+      <a class="btn primary" href="app/"><span class="ar">افتح التطبيق</span><span class="en">Open the app</span></a>
+      <a class="btn ghost" href="mailto:gymsouq.app@gmail.com">gymsouq.app@gmail.com</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Gym Souq</span>
+  <span>
+    <a href="privacy-policy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></a> ·
+    <a href="delete-account.html"><span class="ar">حذف الحساب</span><span class="en">Delete account</span></a> ·
+    <a href="mailto:gymsouq.app@gmail.com"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+  </span>
+</div></footer>
+
+<script>
+(function(){
+  var h=document.documentElement,b=document.getElementById('lang');
+  function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';
+    document.title=l==='ar'?'Gym Souq — سوق أجهزة ومستلزمات الجيم في مصر':'Gym Souq — The gym equipment marketplace in Egypt';
+    try{localStorage.setItem('gs.site.lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('gs.site.lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  set(q==='en'||q==='ar'?q:(saved||'ar'));
+  b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
+})();
+</script>
+</body>
+</html>
