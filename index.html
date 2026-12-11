@@ -121,7 +121,7 @@ footer a:hover{color:var(--text)}
   </div>
   <button class="lang" id="theme" type="button" aria-label="Theme">☀️</button>
   <button class="lang" id="lang" type="button">English</button>
-  <a class="btn primary" href="app/"><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
+  <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -130,7 +130,9 @@ footer a:hover{color:var(--text)}
     <h1><span class="ar">سوق واحد لكل <em>تجارة الجيم</em> في مصر</span><span class="en">One marketplace for the <em>gym equipment trade</em> in Egypt</span></h1>
     <p class="lead"><span class="ar">Gym Souq بيجمع الجيمات والأندية والموردين وفنيين الصيانة في مكان واحد: الجيم يطلب سعر مرة واحدة، والعروض توصله من كذا مورد، ويقارن ويشتري ويلاقي فني لأجهزته. ومن غير أي عمولة.</span><span class="en">Gym Souq brings gyms, clubs, suppliers and maintenance technicians together. A gym asks for a price once, gets offers from several suppliers, compares, buys and finds a technician for its equipment. No commission.</span></p>
     <div class="cta">
-      <a class="btn primary" href="app/"><span class="ar">افتح التطبيق من المتصفح</span><span class="en">Open the web app</span></a>
+      <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
+      <a class="btn ghost" data-store="android" hidden>▶ Google Play</a>
+      <a class="btn ghost" data-store="ios" hidden> App Store</a>
       <a class="btn ghost" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span></a>
     </div>
     <p class="note"><span class="ar">متاح دلوقتي على المتصفح وأندرويد (نسخة تجريبية)، والآيفون قريب.</span><span class="en">Available now on the web and Android (beta). iPhone coming soon.</span></p>
@@ -238,7 +240,9 @@ footer a:hover{color:var(--text)}
     <h2><span class="ar">جرّب Gym Souq النهارده</span><span class="en">Try Gym Souq today</span></h2>
     <p class="lead" style="margin:0 auto"><span class="ar">افتحه من المتصفح على أي موبايل أو كمبيوتر، وسجّل كجيم أو مورد أو فني.</span><span class="en">Open it in any browser on phone or computer, and sign up as a gym, supplier or technician.</span></p>
     <div class="cta">
-      <a class="btn primary" href="app/"><span class="ar">افتح التطبيق</span><span class="en">Open the app</span></a>
+      <a class="btn primary" href="app/" data-get-app><span class="ar">افتح التطبيق</span><span class="en">Open the app</span></a>
+      <a class="btn ghost" data-store="android" hidden>▶ Google Play</a>
+      <a class="btn ghost" data-store="ios" hidden> App Store</a>
       <a class="btn ghost" href="mailto:gymsouq.app@gmail.com">gymsouq.app@gmail.com</a>
     </div>
   </div>
@@ -268,6 +272,21 @@ footer a:hover{color:var(--text)}
   var st=null;try{st=localStorage.getItem('gs.site.theme')}catch(e){}
   theme(st||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
   tb.addEventListener('click',function(){theme(h.getAttribute('data-theme')==='light'?'dark':'light')});
+})();
+</script>
+
+<script>
+/* «جرّب التطبيق» buttons: on a phone they open the store when the app is public there,
+   otherwise the web app. Flip the flags on launch day — nothing else changes. */
+var STORES={
+  android:{live:false,url:'https://play.google.com/store/apps/details?id=com.gymhub.b2b'},
+  ios:{live:false,url:''} /* App Store link once the app is approved, e.g. https://apps.apple.com/app/id0000000000 */
+};
+(function(){
+  var ua=navigator.userAgent||'',isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var s=isAndroid?STORES.android:isIOS?STORES.ios:null;
+  document.querySelectorAll('[data-store]').forEach(function(a){var st=STORES[a.getAttribute('data-store')];if(st.live&&st.url){a.href=st.url;a.target='_blank';a.rel='noopener';a.hidden=false}});
+  if(s&&s.live&&s.url){document.querySelectorAll('[data-get-app]').forEach(function(a){a.href=s.url;a.target='_blank';a.rel='noopener'});}
 })();
 </script>
 </body>
