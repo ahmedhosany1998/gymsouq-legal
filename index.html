@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://hook.eu1.make.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,6 +88,21 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;margin:10px 0 12px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .phase:first-child .tag{border-color:var(--accent);color:var(--accent)}
 .phase h4{font-size:20px;margin:12px 0 8px}.phase p{color:var(--muted);font-size:15px}
+/* waitlist */
+.wl{max-width:760px;margin:0 auto;text-align:center}
+.wl form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;text-align:start}
+.wl label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.wl input,.wl select{font:inherit;font-size:15px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+.wl input:focus,.wl select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.wl .full{grid-column:1/-1}
+.wl .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wl button{justify-content:center;cursor:pointer;font:inherit;font-weight:600}
+.wl button[disabled]{opacity:.6;cursor:wait}
+.wl .msg{grid-column:1/-1;font-size:15px;min-height:1.7em;text-align:center}
+.wl .msg.ok{color:var(--accent)}.wl .msg.err{color:#ff6b6b}
+.wl .fine{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center}
+.wl .fine a{text-decoration:underline}
+@media (max-width:640px){.wl form{grid-template-columns:1fr}}
 /* contact */
 .contact{text-align:center}
 .contact .card{max-width:760px;margin:0 auto;padding:48px 32px}
@@ -135,6 +150,7 @@ footer a:hover{color:var(--text)}
       <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
       <a class="btn ghost" data-store="android" hidden>▶ Google Play</a>
       <a class="btn ghost" data-store="ios" hidden> App Store</a>
+      <a class="btn ghost" href="#waitlist"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Join the launch list</span></a>
       <a class="btn ghost" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span></a>
     </div>
     <p class="note"><span class="ar">متاح دلوقتي على المتصفح وأندرويد (نسخة تجريبية)، والآيفون قريب.</span><span class="en">Available now on the web and Android (beta). iPhone coming soon.</span></p>
@@ -237,6 +253,30 @@ footer a:hover{color:var(--text)}
   </div>
 </div></section>
 
+<section id="waitlist" style="padding-top:0"><div class="wrap">
+  <div class="card wl">
+    <h2><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Get ready for launch</span></h2>
+    <p class="lead" style="margin:0 auto"><span class="ar">سجّل بياناتك، وأول ما Gym Souq ينزل على Google Play و App Store هتكون من أول الناس اللي يوصلهم الخبر.</span><span class="en">Leave your details and be among the first to hear when Gym Souq launches on Google Play and the App Store.</span></p>
+    <form id="wl-form" novalidate>
+      <label><span><span class="ar">الاسم</span><span class="en">Name</span></span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label><span><span class="ar">الإيميل</span><span class="en">Email</span></span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+      <label><span><span class="ar">الموبايل (اختياري)</span><span class="en">Mobile (optional)</span></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" inputmode="tel"></label>
+      <label><span><span class="ar">المدينة</span><span class="en">City</span></span><input name="city" maxlength="60" autocomplete="address-level2"></label>
+      <label class="full"><span><span class="ar">إنت مين؟</span><span class="en">You are</span></span>
+        <select name="role" required>
+          <option value="gym_owner" data-ar="صاحب جيم أو نادي" data-en="Gym or club owner">صاحب جيم أو نادي</option>
+          <option value="supplier" data-ar="مورّد أو تاجر معدات" data-en="Equipment supplier or dealer">مورّد أو تاجر معدات</option>
+          <option value="technician" data-ar="فني صيانة" data-en="Maintenance technician">فني صيانة</option>
+          <option value="trainer" data-ar="مدرب" data-en="Trainer">مدرب</option>
+        </select></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn primary full" type="submit"><span class="ar">سجّلني</span><span class="en">Sign me up</span></button>
+      <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <p class="fine"><span class="ar">هنستخدم بياناتك عشان نبلّغك بالإطلاق بس. التفاصيل في <a href="privacy-policy.html">سياسة الخصوصية</a>.</span><span class="en">We only use your details to tell you about the launch. See the <a href="privacy-policy.html">privacy policy</a>.</span></p>
+    </form>
+  </div>
+</div></section>
+
 <section class="contact" style="padding-top:0"><div class="wrap">
   <div class="card">
     <h2><span class="ar">جرّب Gym Souq النهارده</span><span class="en">Try Gym Souq today</span></h2>
@@ -289,6 +329,35 @@ var STORES={
   var s=isAndroid?STORES.android:isIOS?STORES.ios:null;
   document.querySelectorAll('[data-store]').forEach(function(a){var st=STORES[a.getAttribute('data-store')];if(st.live&&st.url){a.href=st.url;a.target='_blank';a.rel='noopener';a.hidden=false}});
   if(s&&s.live&&s.url){document.querySelectorAll('[data-get-app]').forEach(function(a){a.href=s.url;a.target='_blank';a.rel='noopener'});}
+})();
+</script>
+<script>
+/* Launch waitlist: posts to the Make webhook (scenario «Gym Souq — قايمة انتظار الإطلاق»),
+   which saves the row in Google Sheets, alerts the team and sends a welcome email. */
+(function(){
+  var HOOK='https://hook.eu1.make.com/o3xv5xyiskmk3f1g1ehbhlytdj14nmdo';
+  var f=document.getElementById('wl-form'),m=document.getElementById('wl-msg'),h=document.documentElement;
+  if(!f)return;
+  function t(ar,en){return h.lang==='en'?en:ar}
+  function labels(){f.querySelectorAll('option[data-ar]').forEach(function(o){o.textContent=o.getAttribute(h.lang==='en'?'data-en':'data-ar')})}
+  labels();new MutationObserver(function(){labels();say('')}).observe(h,{attributes:true,attributeFilter:['lang']});
+  function say(txt,cls){m.textContent=txt;m.className='msg '+(cls||'')}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
+    if(d.get('website'))return; /* bot */
+    if(!name){say(t('اكتب اسمك.','Please enter your name.'),'err');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say(t('اكتب إيميل صحيح.','Please enter a valid email.'),'err');return}
+    var body=new URLSearchParams();
+    ['name','email','phone','city','role'].forEach(function(k){body.append(k,(d.get(k)||'').trim())});
+    body.append('lang',h.lang);
+    var b=f.querySelector('button[type=submit]');b.disabled=true;say(t('بنسجّلك…','Signing you up…'));
+    fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      f.reset();labels();say(t('تمام! اتسجّلت، وهيوصلك إيميل ترحيب دلوقتي.','Done! You are on the list. A welcome email is on its way.'),'ok');
+    }).catch(function(){
+      say(t('حصلت مشكلة في الاتصال. جرّب تاني.','Connection problem. Please try again.'),'err');
+    }).then(function(){b.disabled=false});
+  });
 })();
 </script>
 </body>
