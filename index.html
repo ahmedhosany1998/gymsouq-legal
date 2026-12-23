@@ -317,7 +317,7 @@ footer a:hover{color:var(--text)}
 (function(){
   var h=document.documentElement,b=document.getElementById('lang');
   function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';
-    document.title=l==='ar'?'Gym Souq — سوق أجهزة ومستلزمات الجيم في مصر':'Gym Souq — The gym equipment marketplace in Egypt';
+    document.title=l==='ar'?'جيم سوق Gym Souq — سوق أجهزة ومستلزمات الجيم في مصر':'Gym Souq — The gym equipment marketplace in Egypt';
     try{localStorage.setItem('gs.site.lang',l)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('gs.site.lang')}catch(e){}
   var q=new URLSearchParams(location.search).get('lang');
