@@ -29,218 +29,403 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* Before the first paint, so the page never flashes the wrong look or language. */
+(function(){
+  var h=document.documentElement,l=null,t=null;
+  try{l=localStorage.getItem('gs.site.lang');t=localStorage.getItem('gs.site.theme')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  l=q==='en'||q==='ar'?q:l==='en'?'en':'ar';
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  h.setAttribute('data-theme',t==='light'||t==='dark'?t:window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+})();
+</script>
 <style>
-:root{--bg:#0B0F13;--panel:#12171D;--panel2:#19202A;--line:#252E3A;--text:#F2F4F7;--muted:#9AA4B2;--lime:#D4FF3A;--blue:#2F6BFF;--accent:#D4FF3A;--accentSoft:rgba(212,255,58,.05);--navbg:rgba(11,15,19,.85);--glow:rgba(47,107,255,.28);--cardbg:rgba(18,23,29,.6)}
-html[data-theme=light]{--bg:#F6F7FA;--panel:#FFFFFF;--panel2:#EEF0F3;--line:#DADCE0;--text:#15181C;--muted:#5A6270;--accent:#1F4FD8;--accentSoft:rgba(31,79,216,.06);--navbg:rgba(246,247,250,.88);--glow:rgba(31,79,216,.16);--cardbg:#FFFFFF}
+:root{--bg:#0B0F13;--panel:#12171D;--panel2:#19202A;--line:#252E3A;--field:#5C6778;--text:#F5F6F8;--muted:#A3AAB8;--hint:#8791A2;--lime:#D4FF3A;--ink:#0B0F13;--blue:#1F4FD8;--accent:#D4FF3A;--soft:rgba(212,255,58,.12);--softer:rgba(212,255,58,.06);--softline:rgba(212,255,58,.42);--glow:rgba(31,79,216,.34);--rail:#3A4656;--shadow:0 20px 50px rgba(0,0,0,.45);--err:#FF8080}
+html[data-theme=light]{--bg:#F6F7FA;--panel:#FFFFFF;--panel2:#EEF0F3;--line:#DADCE0;--field:#7C8594;--text:#15181C;--muted:#5A6270;--hint:#6A7280;--accent:#1F4FD8;--soft:rgba(31,79,216,.1);--softer:rgba(31,79,216,.05);--softline:rgba(31,79,216,.45);--glow:rgba(31,79,216,.16);--rail:#C3C9D2;--shadow:0 16px 40px rgba(21,24,28,.18);--err:#C62828}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.en{display:none}html[lang=en] .ar{display:none}html[lang=en] .en{display:revert}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 html[lang=en] body{font-family:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif}
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:var(--navbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
-.brand img{width:32px;height:32px;border-radius:8px}.brand b{color:var(--accent)}
-.links{display:flex;gap:22px;color:var(--muted);font-size:15px;margin-inline-start:auto}
-.links a:hover{color:var(--text)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 20px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.15s}
-.btn.primary{background:var(--lime);color:#0B0F13;border-color:var(--lime)}
-.btn.primary:hover{filter:brightness(.95)}
-.btn.ghost:hover{border-color:var(--muted)}
-.lang{background:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.en{display:none}html[lang=en] .ar{display:none}html[lang=en] .en{display:revert}
+.num{font-family:"Space Grotesk",sans-serif}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:30;padding:12px 18px;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700}
+.skip:focus{top:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.eyebrow{margin-bottom:6px;font-size:14px;line-height:22px;font-weight:600;color:var(--accent)}
+h2{font-size:28px;line-height:40px;font-weight:700;text-wrap:balance}
+.lead{margin-top:10px;font-size:16px;line-height:27px;color:var(--muted);max-width:720px}
+section{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-size:16px;font-weight:700;text-align:center;transition:filter .15s,background-color .15s,border-color .15s}
+.btn.primary{background:var(--lime);color:var(--ink)}
+.btn.primary:hover{filter:brightness(.94)}
+.btn.line{border-color:var(--accent);color:var(--accent)}
+.btn.line:hover{background:var(--soft)}
+.btn.quiet{border-color:var(--line);background:var(--panel2)}
+.btn.quiet:hover{border-color:var(--field)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font:700 19px "Space Grotesk",sans-serif;white-space:nowrap}
+.logo img{width:32px;height:32px}
+.logo b,.mark b{color:var(--accent)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .bar{display:flex;align-items:center;gap:8px;height:60px}
+html[dir=ltr] nav .logo,html[dir=rtl] footer .copy{margin-right:auto}html[dir=rtl] nav .logo,html[dir=ltr] footer .copy{margin-left:auto}
+nav .btn{min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}
+.tool{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+.tool:hover{border-color:var(--field)}
+.tool.icon{padding:0}
+.sun,html[data-theme=light] .moon{display:block}
+.moon,html[data-theme=light] .sun{display:none}
+.links,nav .bar>.set{display:none}
+.menu{position:absolute;top:100%;inset-inline:0;max-height:calc(100vh - 60px);overflow-y:auto;padding:4px 20px 20px;background:var(--bg);border-block:1px solid var(--line);box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.menu>a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}
+.menu>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.menu .tool{min-height:48px;font-size:15px}
+#burger[aria-expanded=true] .open,#burger[aria-expanded=false] .close{display:none}
 /* hero */
-.hero{padding:88px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:640px;height:640px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.eyebrow{color:var(--accent);font-weight:600;font-size:15px;letter-spacing:.2px}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.2;font-weight:700;margin:14px 0 18px}
+.hero{padding:32px 0 40px;overflow:hidden;background:radial-gradient(420px 420px at 50% 62%,var(--glow),transparent 72%)}
+h1{font-size:36px;line-height:50px;font-weight:700;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
-.lead{color:var(--muted);font-size:19px;max-width:560px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.note{color:var(--muted);font-size:13px;margin-top:14px}
-.phone{justify-self:center;width:290px;border-radius:34px;padding:10px;background:#000;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px var(--panel)}
-.phone img{width:100%;display:block;border-radius:26px}
-/* strip */
-.strip{border-block:1px solid var(--line);background:var(--panel)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:26px 20px;border-inline-start:1px solid var(--line)}
-.stat:first-child{border-inline-start:0}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:14px}
-/* sections */
-section{padding:96px 0}
-.head{max-width:700px;margin-bottom:44px}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;margin:10px 0 12px}
-.head p{color:var(--muted);font-size:17px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
-.card h3{font-size:21px;margin:14px 0 10px}
-.card ul{list-style:none;color:var(--muted);font-size:15px;display:grid;gap:9px}
-.card li{padding-inline-start:20px;position:relative}
-.card li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:22px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
-.step{text-align:center}
-.step img{width:100%;max-width:220px;border-radius:20px;border:1px solid var(--line);display:block;margin:0 auto 16px}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0B0F13;font-weight:700;font-family:"Space Grotesk",sans-serif;margin-bottom:8px}
-.step h4{font-size:17px}.step p{color:var(--muted);font-size:14px}
+.hero .lead{margin-top:14px;line-height:28px;max-width:560px}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.cta .more{border:0;background:none;min-height:44px;gap:6px;font-size:15px;font-weight:600}
+.cta .more svg{color:var(--accent)}
+html[lang=en] .cta .more svg{transform:scaleX(-1)}
+.note{margin-top:6px;font-size:14px;line-height:22px;color:var(--muted);text-align:center}
+.nb{white-space:nowrap}
+.shot{margin-top:24px}
+.shot figure{position:relative}
+.shot figure>img{width:100%;height:330px;object-fit:cover;object-position:50% 100%;border-radius:22px;border:1px solid var(--line)}
+.req{position:absolute;top:14px;right:14px;max-width:220px;padding:10px 14px;line-height:22px}
+.req small{display:block;font-size:13px;color:var(--muted)}
+.req b{display:block;font-size:15px;font-weight:600}
+.offers{position:relative;margin:-30px 14px 0;padding:14px;box-shadow:var(--shadow)}
+.offers p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:14px;font-weight:600;line-height:22px}
+.offers p small{font-size:12px;font-weight:400;color:var(--muted)}
+.offers li{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border:1px solid transparent;font-size:14px;color:var(--muted)}
+.offers li b{font:700 16px "Space Grotesk",sans-serif;color:var(--text)}
+.offers li.best{border-color:var(--softline);border-radius:10px;background:var(--soft);color:var(--text)}
+.offers li.best b{color:var(--accent)}
+.offers li+li+li{border-top-color:var(--line)}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:48px}
+.stats>div{padding:14px 16px}
+.stats b{display:block;font:700 28px/36px "Space Grotesk",sans-serif}
+.stats>div:first-child b{color:var(--accent)}
+.stats>div{line-height:21px}
+.stats span{font-size:14px;line-height:21px;color:var(--muted)}
+.stats .ltr{direction:ltr;text-align:right}
+html[lang=en] .stats .ltr{text-align:left}
+/* who */
+.who{display:grid;gap:16px;margin-top:24px}
+.who article{overflow:hidden}
+.who img{width:100%;height:190px;object-fit:cover;border-bottom:1px solid var(--line)}
+.who article>div{padding:16px 18px 18px}
+.who h3{margin-bottom:8px;font-size:20px;line-height:30px}
+.who li{display:flex;gap:10px;padding:4px 0;font-size:15px;line-height:24px;text-wrap:pretty}
+.who li::before{content:"";flex:none;width:16px;height:9px;margin-top:6px;border:solid var(--accent);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) scale(.82)}
+/* how */
+.steps{margin-top:28px}
+.steps li{position:relative;padding-inline-start:60px;padding-bottom:28px}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:44px;bottom:0;inset-inline-start:21px;width:2px;background:var(--rail)}
+.steps .n{position:absolute;top:0;inset-inline-start:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--panel2);color:var(--accent);font:700 20px "Space Grotesk",sans-serif}
+.steps li:first-child .n{background:var(--lime);color:var(--ink)}
+.steps h3{font-size:18px;line-height:28px}
+.steps p{margin-top:2px;font-size:15px;line-height:24px;color:var(--muted)}
 /* partners */
-.partners{background:linear-gradient(180deg,var(--panel),var(--bg))}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--cardbg)}
-.pcard h4{font-size:18px;margin-bottom:6px}.pcard p{color:var(--muted);font-size:15px}
-.offer{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--accent);border-radius:22px;padding:30px;background:var(--accentSoft)}
-.offer h3{font-size:22px;margin-bottom:6px}.offer p{color:var(--muted)}
+.plist{margin-top:24px;padding:0 18px}
+.plist li{padding:14px 0}
+.plist li+li{border-top:1px solid var(--line)}
+.plist h3{font-size:16px;line-height:26px}
+.plist p{font-size:14px;line-height:23px;color:var(--muted)}
+.offer{margin-top:16px;padding:22px 20px 20px;border-radius:18px;background:var(--blue);color:#fff}
+.offer h3{font-size:21px;line-height:32px}
+.offer p{margin:4px 0 16px;font-size:15px;line-height:25px;color:#DCE6FF}
+.offer .btn:focus-visible{outline-color:#fff}
 /* roadmap */
-.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.phase{padding:28px;border-inline-start:1px solid var(--line)}
-.phase:first-child{border-inline-start:0;background:var(--accentSoft)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.phase:first-child .tag{border-color:var(--accent);color:var(--accent)}
-.phase h4{font-size:20px;margin:12px 0 8px}.phase p{color:var(--muted);font-size:15px}
+.road{display:grid;gap:12px;margin-top:24px}
+.road li{padding:18px}
+.road .tag{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:13px;line-height:22px;font-weight:600;color:var(--muted)}
+.road li:first-child{border-color:var(--softline);background:var(--softer)}
+.road li:first-child .tag{border-color:var(--softline);background:var(--soft);color:var(--accent)}
+.road h3{margin:10px 0 2px;font-size:18px;line-height:28px}
+.road p{font-size:15px;line-height:24px;color:var(--muted)}
 /* waitlist */
-.wl{max-width:760px;margin:0 auto;text-align:center}
-.wl form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;text-align:start}
-.wl label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.wl input,.wl select{font:inherit;font-size:15px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
-.wl input:focus,.wl select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.wl .full{grid-column:1/-1}
-.wl .hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.wl button{justify-content:center;cursor:pointer;font:inherit;font-weight:600}
-.wl button[disabled]{opacity:.6;cursor:wait}
-.wl .msg{grid-column:1/-1;font-size:15px;min-height:1.7em;text-align:center}
-.wl .msg.ok{color:var(--accent)}.wl .msg.err{color:#ff6b6b}
-.wl .fine{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center}
-.wl .fine a{text-decoration:underline}
-@media (max-width:640px){.wl form{grid-template-columns:1fr}}
-/* contact */
-.contact{text-align:center}
-.contact .card{max-width:760px;margin:0 auto;padding:48px 32px}
-.contact .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-footer a:hover{color:var(--text)}
-@media (max-width:900px){
- .links{display:none}
- nav .wrap{gap:10px}
- .brand{margin-inline-end:auto}
- nav .btn{padding:8px 12px;font-size:13px}
- .hero{padding:56px 0}
- .hero .wrap,.grid3,.pgrid,.road,.offer{grid-template-columns:1fr}
- .phone{width:250px}
- .strip .wrap{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(3){border-inline-start:0}
- .steps{grid-template-columns:repeat(2,1fr)}
- .phase{border-inline-start:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}
- section{padding:72px 0}
+.wl{display:grid;gap:28px}
+.mark{display:flex;align-items:center;justify-content:center;gap:14px;height:150px;direction:ltr;font:700 36px "Space Grotesk",sans-serif;white-space:nowrap;background:radial-gradient(260px 170px at 50% 45%,var(--glow),transparent 74%),var(--panel)}
+.mark img{width:68px;height:68px}
+.wl form{display:grid;gap:16px;padding:20px 18px;margin-top:-4px}
+.wl label.f{display:grid;gap:6px;font-size:14px;line-height:22px;font-weight:500;color:var(--muted)}
+.wl label.f input{width:100%;height:52px;padding:0 14px;border:1px solid var(--field);border-radius:12px;background:var(--bg);color:var(--text);font:400 16px "IBM Plex Sans Arabic",system-ui,sans-serif;text-align:start}
+html[lang=ar] .wl input[dir=ltr]{text-align:right}
+.wl label.f input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.wl .two{display:grid;gap:16px}
+.wl fieldset{border:0;min-width:0}
+.wl legend{margin-bottom:8px;font-size:14px;line-height:22px;font-weight:500;color:var(--muted)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:1px solid var(--field);border-radius:12px;background:var(--bg);font-size:14px;line-height:20px;font-weight:600;text-align:center;cursor:pointer}
+.roles input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.roles label:has(:checked){border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.roles label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.wl .hp{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wl form .btn{min-height:56px;font-size:17px}
+.wl form .btn[disabled]{opacity:.6;cursor:wait}
+.wl .msg{font-size:15px;line-height:24px;text-align:center}
+.wl .msg:empty{display:none}
+.wl .msg.ok{color:var(--accent)}.wl .msg.err{color:var(--err)}
+.wl .fine{font-size:13px;line-height:22px;color:var(--muted)}
+.wl .fine a{color:var(--accent);text-decoration:underline}
+/* final call */
+.end{padding:28px 20px 0;overflow:hidden;text-align:center;background:radial-gradient(320px 320px at 50% 78%,var(--glow),transparent 74%),var(--panel)}
+.end h2{font-size:26px;line-height:38px}
+.end .lead{margin:6px auto 0;font-size:15px;line-height:25px}
+.end .cta{margin-top:18px}
+.phone{width:252px;max-width:100%;height:330px;margin:28px auto 0}
+.phone>div{padding:8px;border:1px solid var(--rail);border-radius:34px;background:#05070A;box-shadow:var(--shadow)}
+.phone img{width:100%;border-radius:26px}
+footer{padding:20px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{color:var(--text);text-decoration:underline}
+
+@media (max-width:639px){html[lang=en] .req small{font-size:12px}}
+@media (max-width:349px){nav .bar .btn{display:none}}
+@media (min-width:640px){
+ .wrap{padding-inline:32px}
+ h1{font-size:44px;line-height:60px}
+ .hero .cta,.end .cta{flex-direction:row;flex-wrap:wrap}
+ .hero .note{text-align:start}
+ .shot figure>img{height:auto;aspect-ratio:3/2;object-position:50% 45%}
+ .offers{width:340px;margin:-150px 0 0 24px}
+ html[dir=rtl] .offers{margin:-150px auto 0 24px}
+ .who article{display:grid;grid-template-columns:42% 1fr}
+ .who img{height:100%;min-height:220px;border-bottom:0;border-inline-end:1px solid var(--line)}
+ .plist{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;border:0;background:none}
+ .plist li,.plist li+li{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+ .offer{display:flex;align-items:center;gap:24px;padding:24px 28px}
+ .offer>div{flex:1}.offer p{margin-bottom:0}.offer .btn{flex:none}
+ .wl .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .roles{display:flex;flex-wrap:wrap}.roles label{padding:6px 16px}
+ .end .cta{justify-content:center}
 }
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.road{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){
+ .wrap{padding-inline:40px}
+ .card{border-radius:22px}
+ .eyebrow{margin-bottom:8px;font-size:15px}
+ h2{font-size:40px;line-height:52px}
+ .lead{margin-top:12px;font-size:18px;line-height:30px}
+ section{padding:72px 0;scroll-margin-top:76px}
+ .btn{padding:0 24px}
+ nav .bar{gap:10px;height:76px}
+ .logo{gap:10px;font-size:22px}.logo img{width:36px;height:36px}
+ .links{display:flex;color:var(--muted);font-size:15px;margin-inline-end:8px}
+ .links a{display:flex;align-items:center;min-height:44px;padding:0 12px}
+ .links a:hover{color:var(--text)}
+ nav .bar>.set{display:flex}
+ nav .btn{padding:0 18px;font-size:15px}
+ #burger,.menu{display:none!important}
+ .hero{padding:72px 0 80px;background:radial-gradient(900px 520px at 25% 40%,var(--glow),transparent 70%)}
+ html[dir=ltr] .hero{background:radial-gradient(900px 520px at 75% 40%,var(--glow),transparent 70%)}
+ .hero .wrap{display:grid;grid-template-columns:1fr minmax(0,560px);gap:64px;align-items:center}
+ h1{font-size:54px;line-height:68px}
+ .hero .lead{margin-top:20px;line-height:30px}
+ .hero .cta{margin-top:32px}
+ .cta .more{min-height:52px;font-size:16px;font-weight:700;border:1px solid var(--line);background:var(--panel2)}
+ .cta .more:hover{border-color:var(--field)}
+ .cta .more svg{display:none}
+ .note{margin-top:16px}
+ .shot{position:relative;margin:0}
+ .shot figure>img{height:470px;aspect-ratio:auto;border-radius:28px;object-position:50% 50%}
+ .req{top:24px;right:-24px;max-width:none;width:236px;padding:14px 16px;box-shadow:var(--shadow)}
+ .req b{font-size:16px;line-height:26px}
+ .offers,html[dir=rtl] .offers{position:absolute;bottom:24px;left:-24px;width:308px;margin:0;padding:14px 16px}
+ .offers li{height:36px;padding:0 10px}
+ .stats{gap:16px;padding-bottom:72px}
+ .stats>div{padding:20px 24px}
+ .stats b{font-size:36px;line-height:44px}.stats span{font-size:15px;line-height:24px}
+ .who{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+ .who article{display:block}
+ .who img{height:200px;min-height:0;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .who article>div{padding:20px 24px 24px}
+ .who h3{margin-bottom:12px;font-size:22px;line-height:32px}
+ .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+ .steps li,.steps li:last-child{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+ .steps li:not(:last-child)::before{display:none}
+ .steps .n{position:static}
+ .steps h3{margin-top:16px;font-size:20px}
+ .steps p{margin-top:6px}
+ .plist{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+ .plist li,.plist li+li{padding:20px 24px;border-radius:22px}
+ .plist h3{margin-bottom:6px;font-size:18px}.plist p{font-size:15px;line-height:24px}
+ .offer{margin-top:40px;padding:28px 32px;border-radius:22px}
+ .offer h3{font-size:24px;line-height:34px}.offer p{font-size:16px}
+ .road{gap:16px;margin-top:40px}.road li{padding:24px}
+ .road h3{margin:14px 0 6px;font-size:20px}
+ .wl{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"text form" "mark form";grid-template-rows:auto 1fr;gap:32px 64px}
+ .wl .text{grid-area:text}
+ .mark{grid-area:mark;height:260px;gap:20px;font-size:clamp(42px,3.8vw,54px);background:radial-gradient(420px 260px at 50% 40%,var(--glow),transparent 72%),var(--panel)}
+ .mark img{width:clamp(80px,7.2vw,104px);height:auto}
+ .wl form{grid-area:form;align-self:start;gap:20px;margin:0;padding:32px}
+ .end{display:flex;align-items:center;gap:48px;padding:36px 48px 0;text-align:start;background:radial-gradient(640px 360px at 12% 50%,var(--glow),transparent 70%),var(--panel)}
+ html[dir=rtl] .end{background:radial-gradient(640px 360px at 88% 50%,var(--glow),transparent 70%),var(--panel)}
+ .end .phone{order:-1;flex:none;height:320px;margin:0}
+ .end .txt{flex:1}
+ .end h2{font-size:32px;line-height:44px}.end .lead{margin:6px 0 0;font-size:17px;line-height:28px}
+ .end .cta{flex:none;flex-direction:column;margin:0}
+ footer .wrap{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ar">روح للمحتوى</span><span class="en">Skip to content</span></a>
 
-<nav><div class="wrap">
-  <a class="brand" href="#" dir="ltr"><img src="img/icon.png" alt="جيم سوق Gym Souq">Gym <b>Souq</b></a>
-  <div class="links">
+<nav data-label-ar="الرئيسية" data-label-en="Main">
+  <div class="wrap bar">
+    <a class="logo" href="#" dir="ltr" aria-label="Gym Souq"><img src="img/logo-mark.png" alt="" width="36" height="36"><span>Gym <b>Souq</b></span></a>
+    <div class="links">
+      <a href="#who"><span class="ar">لمين</span><span class="en">Who it's for</span></a>
+      <a href="#how"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></a>
+      <a href="#partners"><span class="ar">الشراكات</span><span class="en">Partnerships</span></a>
+      <a href="#roadmap"><span class="ar">خطتنا</span><span class="en">Roadmap</span></a>
+      <a href="#waitlist"><span class="ar">تابعنا</span><span class="en">Follow us</span></a>
+    </div>
+    <button class="tool icon set" type="button" data-theme-toggle data-label-ar="غيّر الشكل" data-label-en="Change theme"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="tool set" type="button" data-lang-toggle>English</button>
+    <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
+    <button class="tool icon" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-label-ar="القايمة" data-label-en="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="menu" id="menu" hidden>
     <a href="#who"><span class="ar">لمين</span><span class="en">Who it's for</span></a>
     <a href="#how"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></a>
     <a href="#partners"><span class="ar">الشراكات</span><span class="en">Partnerships</span></a>
     <a href="#roadmap"><span class="ar">خطتنا</span><span class="en">Roadmap</span></a>
+    <a href="#waitlist"><span class="ar">تابعنا</span><span class="en">Follow us</span></a>
+    <div>
+      <button class="tool" type="button" data-lang-toggle>English</button>
+      <button class="tool" type="button" data-theme-toggle><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="ar">غيّر الشكل</span><span class="en">Theme</span></button>
+    </div>
   </div>
-  <button class="lang" id="theme" type="button" aria-label="Theme">☀️</button>
-  <button class="lang" id="lang" type="button">English</button>
-  <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
-</div></nav>
+</nav>
 
+<main id="main">
 <header class="hero"><div class="wrap">
   <div>
-    <div class="eyebrow"><span class="ar">منصة B2B لتجارة أجهزة الجيم في مصر</span><span class="en">The B2B marketplace for gym equipment in Egypt</span></div>
+    <p class="eyebrow"><span class="ar">منصة B2B لتجارة أجهزة الجيم في مصر</span><span class="en">The B2B marketplace for gym equipment in Egypt</span></p>
     <h1><span class="ar">سوق واحد لكل <em>تجارة الجيم</em> في مصر</span><span class="en">One marketplace for the <em>gym equipment trade</em> in Egypt</span></h1>
     <p class="lead"><span class="ar">جيم سوق (Gym Souq) بيجمع الجيمات والأندية والموردين وفنيين الصيانة في مكان واحد: الجيم يطلب سعر مرة واحدة، والعروض توصله من كذا مورد، ويقارن ويشتري ويلاقي فني لأجهزته. ومن غير أي عمولة.</span><span class="en">Gym Souq brings gyms, clubs, suppliers and maintenance technicians together. A gym asks for a price once, gets offers from several suppliers, compares, buys and finds a technician for its equipment. No commission.</span></p>
     <div class="cta">
       <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
-      <a class="btn ghost" data-store="android" hidden>▶ Google Play</a>
-      <a class="btn ghost" data-store="ios" hidden> App Store</a>
-      <a class="btn ghost" href="#waitlist"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Join the launch list</span></a>
-      <a class="btn ghost" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span></a>
+      <a class="btn quiet" data-store="android" hidden>Google Play</a>
+      <a class="btn quiet" data-store="ios" hidden>App Store</a>
+      <a class="btn line" href="#waitlist"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Join the launch list</span></a>
+      <a class="btn more" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
     </div>
-    <p class="note"><span class="ar">جرّبه دلوقتي على المتصفح، وقريباً على Google Play و App Store.</span><span class="en">Try it now on the web. Coming soon to Google Play and the App Store.</span></p>
+    <p class="note"><span class="ar">جرّبه دلوقتي على المتصفح، وقريباً على <span class="nb">Google Play</span> <span class="nb">و App Store.</span></span><span class="en">Try it now on the web. Coming soon to Google Play and the App Store.</span></p>
   </div>
-  <div class="phone"><img src="img/s3.jpg" alt="Gym Souq app — product page with volume pricing"></div>
+  <div class="shot">
+    <figure>
+      <img src="img/hero-treadmill.jpg" width="1200" height="900" alt="" fetchpriority="high">
+      <figcaption class="card req">
+        <small><span class="ar">طلب سعر واحد</span><span class="en">One price request</span></small>
+        <b><span class="ar">تجهيز فرع المعادي</span><span class="en">Maadi branch fit-out</span></b>
+        <small><span class="ar">4 منتجات · اتبعت لـ 6 مورد</span><span class="en">4 products · sent to 6 suppliers</span></small>
+      </figcaption>
+    </figure>
+    <div class="card offers">
+      <p><span><span class="ar">العروض (3)</span><span class="en">Offers (3)</span></span><small><span class="ar">مثال · بالجنيه</span><span class="en">Example · EGP</span></small></p>
+      <ul>
+        <li class="best"><span><span class="ar">باور لاين ✓</span><span class="en">Power Line ✓</span></span><b>402,020</b></li>
+        <li><span><span class="ar">فيت إيجيبت ✓</span><span class="en">Fit Egypt ✓</span></span><b>418,500</b></li>
+        <li><span><span class="ar">أيرون ستور</span><span class="en">Iron Store</span></span><b>433,100</b></li>
+      </ul>
+    </div>
+  </div>
 </div></header>
 
-<div class="strip"><div class="wrap">
-  <div class="stat"><b>0%</b><span class="ar">عمولة على أي صفقة</span><span class="en">commission on any deal</span></div>
-  <div class="stat"><b dir="ltr">1 → N</b><span class="ar">طلب سعر واحد، عروض من كذا مورد</span><span class="en">one request, offers from many suppliers</span></div>
-  <div class="stat"><b>4</b><span class="ar">أنواع حسابات: جيم، مورد، هجين، فني</span><span class="en">account types: gym, supplier, hybrid, technician</span></div>
-  <div class="stat"><b dir="ltr">AR · EN</b><span class="ar">عربي بالكامل، وإنجليزي</span><span class="en">fully Arabic, and English</span></div>
-</div></div>
+<div class="wrap stats">
+  <div class="card"><b>0%</b><span class="ar">عمولة على أي صفقة</span><span class="en">commission on any deal</span></div>
+  <div class="card"><b class="ltr">1 → N</b><span class="ar">طلب سعر واحد، عروض من كذا مورد</span><span class="en">one request, offers from many suppliers</span></div>
+  <div class="card"><b>4</b><span class="ar">أنواع حسابات: جيم، مورد، هجين، فني</span><span class="en">account types: gym, supplier, hybrid, technician</span></div>
+  <div class="card"><b class="ltr">AR · EN</b><span class="ar">عربي بالكامل، وإنجليزي</span><span class="en">fully Arabic, and English</span></div>
+</div>
 
-<section id="who"><div class="wrap">
-  <div class="head">
-    <div class="eyebrow"><span class="ar">لمين</span><span class="en">Who it's for</span></div>
-    <h2><span class="ar">كل طرف في السوق ليه مكانه</span><span class="en">Every side of the market, in one place</span></h2>
-    <p><span class="ar">النهارده الشراء بيحصل في جروبات واتساب ومكالمات وأسعار مش واضحة. Gym Souq بيحوّلها لطلب واضح وعروض تتقارن وطلبات تتتابع.</span><span class="en">Today buying happens in WhatsApp groups, calls and unclear prices. Gym Souq turns it into a clear request, comparable offers and tracked orders.</span></p>
-  </div>
-  <div class="grid3">
-    <div class="card"><div class="ico">🏋️</div>
-      <h3><span class="ar">الجيمات والأندية</span><span class="en">Gyms & clubs</span></h3>
-      <ul>
-        <li><span class="ar">كتالوج أجهزة بالتصنيف والماركة والحالة والسعر</span><span class="en">Catalog by category, brand, condition and price</span></li>
-        <li><span class="ar">طلب سعر واحد يروح لكذا مورد</span><span class="en">One price request to many suppliers</span></li>
-        <li><span class="ar">مقارنة العروض جنب بعض، ومتابعة الطلب لحد التسليم</span><span class="en">Side-by-side offers, orders tracked to delivery</span></li>
-        <li><span class="ar">سجل للأجهزة ومواعيد صيانتها</span><span class="en">Equipment log with service dates</span></li>
-      </ul></div>
-    <div class="card"><div class="ico">📦</div>
-      <h3><span class="ar">الموردين والتجار</span><span class="en">Suppliers & traders</span></h3>
-      <ul>
-        <li><span class="ar">اعرض منتجاتك ببلاش، من غير عمولة</span><span class="en">List products for free, no commission</span></li>
-        <li><span class="ar">أسعار جملة حسب الكمية وحد أدنى للطلب</span><span class="en">Volume price tiers and minimum order</span></li>
-        <li><span class="ar">طلبات أسعار من جيمات بتدوّر فعلاً</span><span class="en">Price requests from gyms actually buying</span></li>
-        <li><span class="ar">لوحة مبيعات وتقرير آخر السنة</span><span class="en">Sales dashboard and year-end report</span></li>
-      </ul></div>
-    <div class="card"><div class="ico">🔧</div>
-      <h3><span class="ar">فنيين الصيانة</span><span class="en">Maintenance technicians</span></h3>
-      <ul>
-        <li><span class="ar">ملف بالتخصصات والماركات والمحافظات</span><span class="en">Profile with skills, brands and governorates</span></li>
-        <li><span class="ar">طلبات صيانة قريبة منك وتبعت عرضك</span><span class="en">Nearby maintenance requests, send your offer</span></li>
-        <li><span class="ar">سمعة بتتبني من التقييمات</span><span class="en">Reputation built from ratings</span></li>
-        <li><span class="ar">مجتمع أسئلة وإجابات مع الجيمات</span><span class="en">Q&A community with gyms</span></li>
-      </ul></div>
+<section id="who" aria-labelledby="who-h"><div class="wrap">
+  <p class="eyebrow"><span class="ar">لمين</span><span class="en">Who it's for</span></p>
+  <h2 id="who-h"><span class="ar">كل طرف في السوق ليه مكانه</span><span class="en">Every side of the market, in one place</span></h2>
+  <p class="lead"><span class="ar">النهارده الشراء بيحصل في جروبات واتساب ومكالمات وأسعار مش واضحة. Gym Souq بيحوّلها لطلب واضح وعروض تتقارن وطلبات تتتابع.</span><span class="en">Today buying happens in WhatsApp groups, calls and unclear prices. Gym Souq turns it into a clear request, comparable offers and tracked orders.</span></p>
+  <div class="who">
+    <article class="card">
+      <img src="img/who-gyms.jpg" width="1040" height="600" loading="lazy" data-alt-ar="صالة جيم مجهزة بمشايات وأجهزة قوة ودمبلز" data-alt-en="A gym floor with treadmills, strength machines and dumbbells" alt="صالة جيم مجهزة بمشايات وأجهزة قوة ودمبلز">
+      <div>
+        <h3><span class="ar">الجيمات والأندية</span><span class="en">Gyms & clubs</span></h3>
+        <ul>
+          <li><span class="ar">كتالوج أجهزة بالتصنيف والماركة والحالة والسعر</span><span class="en">Catalog by category, brand, condition and price</span></li>
+          <li><span class="ar">طلب سعر واحد يروح لكذا مورد</span><span class="en">One price request to many suppliers</span></li>
+          <li><span class="ar">مقارنة العروض جنب بعض، ومتابعة الطلب لحد التسليم</span><span class="en">Side-by-side offers, orders tracked to delivery</span></li>
+          <li><span class="ar">سجل للأجهزة ومواعيد صيانتها</span><span class="en">Equipment log with service dates</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/who-suppliers.jpg" width="1040" height="600" loading="lazy" data-alt-ar="رف دمبلز" data-alt-en="A rack of dumbbells" alt="رف دمبلز">
+      <div>
+        <h3><span class="ar">الموردين والتجار</span><span class="en">Suppliers & traders</span></h3>
+        <ul>
+          <li><span class="ar">اعرض منتجاتك ببلاش، من غير عمولة</span><span class="en">List products for free, no commission</span></li>
+          <li><span class="ar">أسعار جملة حسب الكمية وحد أدنى للطلب</span><span class="en">Volume price tiers and minimum order</span></li>
+          <li><span class="ar">طلبات أسعار من جيمات بتدوّر فعلاً</span><span class="en">Price requests from gyms actually buying</span></li>
+          <li><span class="ar">لوحة مبيعات وتقرير آخر السنة</span><span class="en">Sales dashboard and year-end report</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/who-technicians.jpg" width="1040" height="600" loading="lazy" data-alt-ar="فني صيانة بيصلّح موتور مشاية وعلى وسطه حزام عدة" data-alt-en="A technician repairing a treadmill motor" alt="فني صيانة بيصلّح موتور مشاية وعلى وسطه حزام عدة">
+      <div>
+        <h3><span class="ar">فنيين الصيانة</span><span class="en">Maintenance technicians</span></h3>
+        <ul>
+          <li><span class="ar">ملف بالتخصصات والماركات والمحافظات</span><span class="en">Profile with skills, brands and governorates</span></li>
+          <li><span class="ar">طلبات صيانة قريبة منك وتبعت عرضك</span><span class="en">Nearby maintenance requests, send your offer</span></li>
+          <li><span class="ar">سمعة بتتبني من التقييمات</span><span class="en">Reputation built from ratings</span></li>
+          <li><span class="ar">مجتمع أسئلة وإجابات مع الجيمات</span><span class="en">Q&A community with gyms</span></li>
+        </ul>
+      </div>
+    </article>
   </div>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="wrap">
-  <div class="head">
-    <div class="eyebrow"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></div>
-    <h2><span class="ar">من الطلب للتسليم في 4 خطوات</span><span class="en">From request to delivery in 4 steps</span></h2>
-  </div>
-  <div class="steps">
-    <div class="step"><img src="img/s4.jpg" alt="" loading="lazy"><span class="num">1</span><h4><span class="ar">اطلب سعر</span><span class="en">Request a price</span></h4><p><span class="ar">ضيف الأجهزة والكميات وابعت لكذا مورد</span><span class="en">Add items and quantities, send to many suppliers</span></p></div>
-    <div class="step"><img src="img/s5.jpg" alt="" loading="lazy"><span class="num">2</span><h4><span class="ar">قارن العروض</span><span class="en">Compare offers</span></h4><p><span class="ar">السعر والتسليم والتوصيل جنب بعض</span><span class="en">Price, delivery and shipping side by side</span></p></div>
-    <div class="step"><img src="img/s8.jpg" alt="" loading="lazy"><span class="num">3</span><h4><span class="ar">اتكلم مع المورد</span><span class="en">Talk to the supplier</span></h4><p><span class="ar">شات بالصور والفيديو والفويس</span><span class="en">Chat with photos, video and voice notes</span></p></div>
-    <div class="step"><img src="img/s6.jpg" alt="" loading="lazy"><span class="num">4</span><h4><span class="ar">تابع لحد ما يوصل</span><span class="en">Track to delivery</span></h4><p><span class="ar">حالة الطلب وفاتورة مبدئية PDF</span><span class="en">Order status and a proforma PDF</span></p></div>
-  </div>
+<section id="how" aria-labelledby="how-h"><div class="wrap">
+  <p class="eyebrow"><span class="ar">إزاي بيشتغل</span><span class="en">How it works</span></p>
+  <h2 id="how-h"><span class="ar">من الطلب للتسليم في 4 خطوات</span><span class="en">From request to delivery in 4 steps</span></h2>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">1</span><h3><span class="ar">اطلب سعر</span><span class="en">Request a price</span></h3><p><span class="ar">ضيف الأجهزة والكميات وابعت لكذا مورد</span><span class="en">Add items and quantities, send to many suppliers</span></p></li>
+    <li><span class="n" aria-hidden="true">2</span><h3><span class="ar">قارن العروض</span><span class="en">Compare offers</span></h3><p><span class="ar">السعر والتسليم والتوصيل جنب بعض</span><span class="en">Price, delivery and shipping side by side</span></p></li>
+    <li><span class="n" aria-hidden="true">3</span><h3><span class="ar">اتكلم مع المورد</span><span class="en">Talk to the supplier</span></h3><p><span class="ar">شات بالصور والفيديو والفويس</span><span class="en">Chat with photos, video and voice notes</span></p></li>
+    <li><span class="n" aria-hidden="true">4</span><h3><span class="ar">تابع لحد ما يوصل</span><span class="en">Track to delivery</span></h3><p><span class="ar">حالة الطلب وفاتورة مبدئية PDF</span><span class="en">Order status and a proforma PDF</span></p></li>
+  </ol>
 </div></section>
 
-<section id="partners" class="partners"><div class="wrap">
-  <div class="head">
-    <div class="eyebrow"><span class="ar">الشراكات والرعاية</span><span class="en">Partnerships & sponsorship</span></div>
-    <h2><span class="ar">ابني مع Gym Souq سوق الجيم في مصر</span><span class="en">Build Egypt's gym market with Gym Souq</span></h2>
-    <p><span class="ar">بنجمع أصحاب القرار في الجيمات والموردين والفنيين في مكان واحد. لو شركتك بتخدم القطاع ده، في مكان ليك معانا.</span><span class="en">We bring decision-makers from gyms, suppliers and technicians together. If your company serves this sector, there is a place for you.</span></p>
-  </div>
-  <div class="pgrid">
-    <div class="pcard"><h4><span class="ar">الماركات والوكلاء</span><span class="en">Brands & distributors</span></h4><p><span class="ar">وصول مباشر لجيمات بتجهّز وبتجدد أجهزتها</span><span class="en">Direct reach to gyms equipping and upgrading</span></p></div>
-    <div class="pcard"><h4><span class="ar">قطع الغيار والمستلزمات</span><span class="en">Spare parts & supplies</span></h4><p><span class="ar">جيمات وفنيين بيدوّروا على القطع كل يوم</span><span class="en">Gyms and technicians looking for parts every day</span></p></div>
-    <div class="pcard"><h4><span class="ar">الشحن والتركيب</span><span class="en">Logistics & installation</span></h4><p><span class="ar">توصيل وتركيب الأجهزة التقيلة بعد كل صفقة</span><span class="en">Delivery and installation of heavy equipment after each deal</span></p></div>
-    <div class="pcard"><h4><span class="ar">مشغّلي الجيمات والاستشارات</span><span class="en">Gym operators & consultancies</span></h4><p><span class="ar">تجهيز جيمات جديدة وفروع من أول يوم</span><span class="en">Fitting out new gyms and branches from day one</span></p></div>
-    <div class="pcard"><h4><span class="ar">الفعاليات والمعارض</span><span class="en">Events & expos</span></h4><p><span class="ar">رعاية ومحتوى لمجتمع صناعة اللياقة</span><span class="en">Sponsorship and content for the fitness-trade community</span></p></div>
-    <div class="pcard"><h4><span class="ar">مراكز الصيانة</span><span class="en">Service centres</span></h4><p><span class="ar">طلبات صيانة من جيمات في كل محافظة</span><span class="en">Maintenance requests from gyms in every governorate</span></p></div>
-  </div>
+<section id="partners" aria-labelledby="par-h"><div class="wrap">
+  <p class="eyebrow"><span class="ar">الشراكات والرعاية</span><span class="en">Partnerships & sponsorship</span></p>
+  <h2 id="par-h"><span class="ar">ابني مع Gym Souq سوق الجيم في مصر</span><span class="en">Build Egypt's gym market with Gym Souq</span></h2>
+  <p class="lead"><span class="ar">بنجمع أصحاب القرار في الجيمات والموردين والفنيين في مكان واحد. لو شركتك بتخدم القطاع ده، في مكان ليك معانا.</span><span class="en">We bring decision-makers from gyms, suppliers and technicians together. If your company serves this sector, there is a place for you.</span></p>
+  <ul class="card plist">
+    <li><h3><span class="ar">الماركات والوكلاء</span><span class="en">Brands & distributors</span></h3><p><span class="ar">وصول مباشر لجيمات بتجهّز وبتجدد أجهزتها</span><span class="en">Direct reach to gyms equipping and upgrading</span></p></li>
+    <li><h3><span class="ar">قطع الغيار والمستلزمات</span><span class="en">Spare parts & supplies</span></h3><p><span class="ar">جيمات وفنيين بيدوّروا على القطع كل يوم</span><span class="en">Gyms and technicians looking for parts every day</span></p></li>
+    <li><h3><span class="ar">الشحن والتركيب</span><span class="en">Logistics & installation</span></h3><p><span class="ar">توصيل وتركيب الأجهزة التقيلة بعد كل صفقة</span><span class="en">Delivery and installation of heavy equipment after each deal</span></p></li>
+    <li><h3><span class="ar">مشغّلي الجيمات والاستشارات</span><span class="en">Gym operators & consultancies</span></h3><p><span class="ar">تجهيز جيمات جديدة وفروع من أول يوم</span><span class="en">Fitting out new gyms and branches from day one</span></p></li>
+    <li><h3><span class="ar">الفعاليات والمعارض</span><span class="en">Events & expos</span></h3><p><span class="ar">رعاية ومحتوى لمجتمع صناعة اللياقة</span><span class="en">Sponsorship and content for the fitness-trade community</span></p></li>
+    <li><h3><span class="ar">مراكز الصيانة</span><span class="en">Service centres</span></h3><p><span class="ar">طلبات صيانة من جيمات في كل محافظة</span><span class="en">Maintenance requests from gyms in every governorate</span></p></li>
+  </ul>
   <div class="offer">
     <div>
       <h3><span class="ar">عايز تبقى من أول الشركاء؟</span><span class="en">Want to be an early partner?</span></h3>
@@ -250,85 +435,103 @@ footer a:hover{color:var(--text)}
   </div>
 </div></section>
 
-<section id="roadmap"><div class="wrap">
-  <div class="head">
-    <div class="eyebrow"><span class="ar">خطتنا</span><span class="en">Roadmap</span></div>
-    <h2><span class="ar">بنكبر خطوة بخطوة</span><span class="en">Growing step by step</span></h2>
-  </div>
-  <div class="road">
-    <div class="phase"><span class="tag"><span class="ar">دلوقتي · المرحلة A</span><span class="en">Now · Stage A</span></span>
-      <h4><span class="ar">مجتمع مجاني</span><span class="en">A free community</span></h4>
-      <p><span class="ar">نجمع الجيمات والموردين والفنيين، وكل حاجة ببلاش ومن غير عمولة. القاهرة والجيزة الأول.</span><span class="en">Gyms, suppliers and technicians together, everything free, no commission. Cairo and Giza first.</span></p></div>
-    <div class="phase"><span class="tag"><span class="ar">المرحلة B</span><span class="en">Stage B</span></span>
-      <h4><span class="ar">خدمات حوالين الصفقة</span><span class="en">Services around the deal</span></h4>
-      <p><span class="ar">صيانة مُدارة بفريق فنيين باسمنا، وخدمات اختيارية للموردين.</span><span class="en">Managed maintenance with our own technician team, and optional services for suppliers.</span></p></div>
-    <div class="phase"><span class="tag"><span class="ar">المرحلة C</span><span class="en">Stage C</span></span>
-      <h4><span class="ar">شحن وتركيب وتوسّع</span><span class="en">Logistics & expansion</span></h4>
-      <p><span class="ar">شحن وتركيب متكامل، ومحافظات أكتر.</span><span class="en">End-to-end delivery and installation, more governorates.</span></p></div>
-  </div>
+<section id="roadmap" aria-labelledby="road-h"><div class="wrap">
+  <p class="eyebrow"><span class="ar">خطتنا</span><span class="en">Roadmap</span></p>
+  <h2 id="road-h"><span class="ar">بنكبر خطوة بخطوة</span><span class="en">Growing step by step</span></h2>
+  <ol class="road">
+    <li class="card"><span class="tag"><span class="ar">دلوقتي · المرحلة A</span><span class="en">Now · Stage A</span></span>
+      <h3><span class="ar">مجتمع مجاني</span><span class="en">A free community</span></h3>
+      <p><span class="ar">نجمع الجيمات والموردين والفنيين، وكل حاجة ببلاش ومن غير عمولة. القاهرة والجيزة الأول.</span><span class="en">Gyms, suppliers and technicians together, everything free, no commission. Cairo and Giza first.</span></p></li>
+    <li class="card"><span class="tag"><span class="ar">المرحلة B</span><span class="en">Stage B</span></span>
+      <h3><span class="ar">خدمات حوالين الصفقة</span><span class="en">Services around the deal</span></h3>
+      <p><span class="ar">صيانة مُدارة بفريق فنيين باسمنا، وخدمات اختيارية للموردين.</span><span class="en">Managed maintenance with our own technician team, and optional services for suppliers.</span></p></li>
+    <li class="card"><span class="tag"><span class="ar">المرحلة C</span><span class="en">Stage C</span></span>
+      <h3><span class="ar">شحن وتركيب وتوسّع</span><span class="en">Logistics & expansion</span></h3>
+      <p><span class="ar">شحن وتركيب متكامل، ومحافظات أكتر.</span><span class="en">End-to-end delivery and installation, more governorates.</span></p></li>
+  </ol>
 </div></section>
 
-<section id="waitlist" style="padding-top:0"><div class="wrap">
-  <div class="card wl">
-    <h2><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Get ready for launch</span></h2>
-    <p class="lead" style="margin:0 auto"><span class="ar">سجّل بياناتك، وأول ما Gym Souq ينزل على Google Play و App Store هتكون من أول الناس اللي يوصلهم الخبر.</span><span class="en">Leave your details and be among the first to hear when Gym Souq launches on Google Play and the App Store.</span></p>
-    <form id="wl-form" novalidate>
-      <label><span><span class="ar">الاسم</span><span class="en">Name</span></span><input name="name" required maxlength="80" autocomplete="name"></label>
-      <label><span><span class="ar">الإيميل</span><span class="en">Email</span></span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
-      <label><span><span class="ar">الموبايل (اختياري)</span><span class="en">Mobile (optional)</span></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" inputmode="tel"></label>
-      <label><span><span class="ar">المدينة</span><span class="en">City</span></span><input name="city" maxlength="60" autocomplete="address-level2"></label>
-      <label class="full"><span><span class="ar">إنت مين؟</span><span class="en">You are</span></span>
-        <select name="role" required>
-          <option value="gym_owner" data-ar="صاحب جيم أو نادي" data-en="Gym or club owner">صاحب جيم أو نادي</option>
-          <option value="supplier" data-ar="مورّد أو تاجر معدات" data-en="Equipment supplier or dealer">مورّد أو تاجر معدات</option>
-          <option value="technician" data-ar="فني صيانة" data-en="Maintenance technician">فني صيانة</option>
-          <option value="trainer" data-ar="مدرب" data-en="Trainer">مدرب</option>
-        </select></label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn primary full" type="submit"><span class="ar">سجّلني</span><span class="en">Sign me up</span></button>
-      <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-      <p class="fine"><span class="ar">هنستخدم بياناتك عشان نبلّغك بالإطلاق بس. التفاصيل في <a href="privacy-policy.html">سياسة الخصوصية</a>.</span><span class="en">We only use your details to tell you about the launch. See the <a href="privacy-policy.html">privacy policy</a>.</span></p>
-    </form>
+<section id="waitlist" aria-labelledby="wl-h"><div class="wrap wl">
+  <div class="card mark" role="img" aria-label="Gym Souq"><img src="img/logo-mark.png" alt="" width="192" height="192" loading="lazy"><span aria-hidden="true">Gym <b>Souq</b></span></div>
+  <div class="text">
+    <p class="eyebrow"><span class="ar">قريباً على Google Play و App Store</span><span class="en">Coming soon to Google Play and the App Store</span></p>
+    <h2 id="wl-h"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Get ready for launch</span></h2>
+    <p class="lead"><span class="ar">سجّل بياناتك، وأول ما Gym Souq ينزل على المتاجر هتكون من أول الناس اللي يوصلهم الخبر.</span><span class="en">Leave your details and be among the first to hear when Gym Souq reaches the stores.</span></p>
   </div>
+  <form class="card" id="wl-form" novalidate>
+    <div class="two">
+      <label class="f"><span><span class="ar">الاسم</span><span class="en">Name</span></span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="f"><span><span class="ar">الإيميل</span><span class="en">Email</span></span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
+      <label class="f"><span><span class="ar">الموبايل (اختياري)</span><span class="en">Mobile (optional)</span></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" inputmode="tel"></label>
+      <label class="f"><span><span class="ar">المدينة</span><span class="en">City</span></span><input name="city" maxlength="60" autocomplete="address-level2"></label>
+    </div>
+    <fieldset>
+      <legend><span class="ar">إنت مين؟</span><span class="en">You are</span></legend>
+      <div class="roles">
+        <label><input type="radio" name="role" value="gym_owner" checked><span class="ar">صاحب جيم أو نادي</span><span class="en">Gym or club owner</span></label>
+        <label><input type="radio" name="role" value="supplier"><span class="ar">مورّد أو تاجر معدات</span><span class="en">Equipment supplier</span></label>
+        <label><input type="radio" name="role" value="technician"><span class="ar">فني صيانة</span><span class="en">Technician</span></label>
+        <label><input type="radio" name="role" value="trainer"><span class="ar">مدرب</span><span class="en">Trainer</span></label>
+      </div>
+    </fieldset>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn primary" type="submit"><span class="ar">سجّلني</span><span class="en">Sign me up</span></button>
+    <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
+    <p class="fine"><span class="ar">هنستخدم بياناتك عشان نبلّغك بالإطلاق بس. التفاصيل في <a href="privacy-policy.html">سياسة الخصوصية</a>.</span><span class="en">We only use your details to tell you about the launch. See the <a href="privacy-policy.html">privacy policy</a>.</span></p>
+  </form>
 </div></section>
 
-<section class="contact" style="padding-top:0"><div class="wrap">
-  <div class="card">
-    <h2><span class="ar">جرّب Gym Souq النهارده</span><span class="en">Try Gym Souq today</span></h2>
-    <p class="lead" style="margin:0 auto"><span class="ar">افتحه من المتصفح على أي موبايل أو كمبيوتر، وسجّل كجيم أو مورد أو فني.</span><span class="en">Open it in any browser on phone or computer, and sign up as a gym, supplier or technician.</span></p>
+<section aria-labelledby="end-h"><div class="wrap">
+  <div class="card end">
+    <div class="txt">
+      <h2 id="end-h"><span class="ar">جرّب Gym Souq النهارده</span><span class="en">Try Gym Souq today</span></h2>
+      <p class="lead"><span class="ar">افتحه من المتصفح على أي موبايل أو كمبيوتر، وسجّل كجيم أو مورد أو فني.</span><span class="en">Open it in any browser on phone or computer, and sign up as a gym, supplier or technician.</span></p>
+    </div>
     <div class="cta">
       <a class="btn primary" href="app/" data-get-app><span class="ar">افتح التطبيق</span><span class="en">Open the app</span></a>
-      <a class="btn ghost" data-store="android" hidden>▶ Google Play</a>
-      <a class="btn ghost" data-store="ios" hidden> App Store</a>
-      <a class="btn ghost" href="mailto:gymsouq.app@gmail.com">gymsouq.app@gmail.com</a>
+      <a class="btn quiet" data-store="android" hidden>Google Play</a>
+      <a class="btn quiet" data-store="ios" hidden>App Store</a>
     </div>
+    <div class="phone"><div>
+      <img class="ar" src="img/app-home-ar.jpg" width="702" height="1519" loading="lazy" alt="الشاشة الرئيسية في تطبيق Gym Souq: وصلك 3 عروض، وصيانة الأجهزة، والفئات">
+      <img class="en" src="img/app-home-en.jpg" width="702" height="1519" loading="lazy" alt="Gym Souq home screen: 3 quotes received, equipment maintenance and categories">
+    </div></div>
   </div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
-  <span>© 2026 Gym Souq</span>
-  <span>
-    <a href="privacy-policy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></a> ·
-    <a href="delete-account.html"><span class="ar">حذف الحساب</span><span class="en">Delete account</span></a> ·
-    <a href="mailto:gymsouq.app@gmail.com"><span class="ar">تواصل</span><span class="en">Contact</span></a>
-  </span>
+  <a href="privacy-policy.html"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy policy</span></a>
+  <a href="delete-account.html"><span class="ar">حذف الحساب</span><span class="en">Delete account</span></a>
+  <a href="mailto:gymsouq.app@gmail.com" dir="ltr">gymsouq.app@gmail.com</a>
+  <span class="copy num" dir="ltr">© 2026 Gym Souq</span>
 </div></footer>
 
 <script>
+/* Language, theme and the phone menu. The saved choice is applied in <head>, before the first paint. */
 (function(){
-  var h=document.documentElement,b=document.getElementById('lang');
-  function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';
+  var h=document.documentElement,tc=document.getElementById('tc');
+  function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function each(s,f){document.querySelectorAll(s).forEach(f)}
+  function lang(l){
+    h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+    each('[data-lang-toggle]',function(b){b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'});
+    each('[data-label-ar]',function(x){x.setAttribute('aria-label',x.getAttribute('data-label-'+l))});
+    each('[data-alt-ar]',function(x){x.alt=x.getAttribute('data-alt-'+l)});
     document.title=l==='ar'?'جيم سوق Gym Souq — سوق أجهزة ومستلزمات الجيم في مصر':'Gym Souq — The gym equipment marketplace in Egypt';
-    try{localStorage.setItem('gs.site.lang',l)}catch(e){}}
-  var saved=null;try{saved=localStorage.getItem('gs.site.lang')}catch(e){}
-  var q=new URLSearchParams(location.search).get('lang');
-  set(q==='en'||q==='ar'?q:(saved||'ar'));
-  b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
-  var tb=document.getElementById('theme'),tc=document.getElementById('tc');
-  function theme(t){h.setAttribute('data-theme',t);tb.textContent=t==='light'?'🌙':'☀️';tc.content=t==='light'?'#F6F7FA':'#0B0F13';try{localStorage.setItem('gs.site.theme',t)}catch(e){}}
-  var st=null;try{st=localStorage.getItem('gs.site.theme')}catch(e){}
-  theme(st||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
-  tb.addEventListener('click',function(){theme(h.getAttribute('data-theme')==='light'?'dark':'light')});
+    save('gs.site.lang',l);
+  }
+  function theme(t){h.setAttribute('data-theme',t);tc.content=t==='light'?'#F6F7FA':'#0B0F13'}
+  lang(h.lang);theme(h.getAttribute('data-theme'));
+  each('[data-lang-toggle]',function(b){b.addEventListener('click',function(){lang(h.lang==='ar'?'en':'ar')})});
+  each('[data-theme-toggle]',function(b){b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='light'?'dark':'light';theme(t);save('gs.site.theme',t)})});
+
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  function show(on){menu.hidden=!on;burger.setAttribute('aria-expanded',String(on))}
+  burger.addEventListener('click',function(){show(menu.hidden)});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))show(false)});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('nav'))show(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){show(false);burger.focus()}});
 })();
 </script>
 
@@ -354,21 +557,20 @@ var STORES={
   var f=document.getElementById('wl-form'),m=document.getElementById('wl-msg'),h=document.documentElement;
   if(!f)return;
   function t(ar,en){return h.lang==='en'?en:ar}
-  function labels(){f.querySelectorAll('option[data-ar]').forEach(function(o){o.textContent=o.getAttribute(h.lang==='en'?'data-en':'data-ar')})}
-  labels();new MutationObserver(function(){labels();say('')}).observe(h,{attributes:true,attributeFilter:['lang']});
   function say(txt,cls){m.textContent=txt;m.className='msg '+(cls||'')}
+  new MutationObserver(function(){say('')}).observe(h,{attributes:true,attributeFilter:['lang']});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
     if(d.get('website'))return; /* bot */
-    if(!name){say(t('اكتب اسمك.','Please enter your name.'),'err');return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say(t('اكتب إيميل صحيح.','Please enter a valid email.'),'err');return}
+    if(!name){say(t('اكتب اسمك.','Please enter your name.'),'err');f.elements.name.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say(t('اكتب إيميل صحيح.','Please enter a valid email.'),'err');f.elements.email.focus();return}
     var body=new URLSearchParams();
     ['name','email','phone','city','role'].forEach(function(k){body.append(k,(d.get(k)||'').trim())});
     body.append('lang',h.lang);
     var b=f.querySelector('button[type=submit]');b.disabled=true;say(t('بنسجّلك…','Signing you up…'));
     fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
-      f.reset();labels();say(t('تمام! اتسجّلت، وهيوصلك إيميل ترحيب دلوقتي.','Done! You are on the list. A welcome email is on its way.'),'ok');
+      f.reset();say(t('تمام! اتسجّلت، وهيوصلك إيميل ترحيب دلوقتي.','Done! You are on the list. A welcome email is on its way.'),'ok');
     }).catch(function(){
       say(t('حصلت مشكلة في الاتصال. جرّب تاني.','Connection problem. Please try again.'),'err');
     }).then(function(){b.disabled=false});
