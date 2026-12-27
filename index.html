@@ -327,10 +327,10 @@ footer a:hover{color:var(--text);text-decoration:underline}
       <a class="btn primary" href="app/" data-get-app><span class="ar">جرّب التطبيق</span><span class="en">Try the app</span></a>
       <a class="btn quiet" data-store="android" hidden>Google Play</a>
       <a class="btn quiet" data-store="ios" hidden>App Store</a>
-      <a class="btn line" href="#waitlist"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Join the launch list</span></a>
+      <a class="btn line" href="#waitlist"><span class="ar">بلّغوني بنسخة آيفون</span><span class="en">Tell me about iPhone</span></a>
       <a class="btn more" href="#partners"><span class="ar">للشركات والشراكات</span><span class="en">For companies & partners</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
     </div>
-    <p class="note"><span class="ar">جرّبه دلوقتي على المتصفح، وقريباً على <span class="nb">Google Play</span> <span class="nb">و App Store.</span></span><span class="en">Try it now on the web. Coming soon to Google Play and the App Store.</span></p>
+    <p class="note"><span class="ar">متاح دلوقتي على <span class="nb">Google Play</span> وعلى المتصفح، وقريباً على آيفون.</span><span class="en">Available now on Google Play and on the web. Coming soon to iPhone.</span></p>
   </div>
   <div class="shot">
     <figure>
@@ -454,9 +454,9 @@ footer a:hover{color:var(--text);text-decoration:underline}
 <section id="waitlist" aria-labelledby="wl-h"><div class="wrap wl">
   <div class="card mark" role="img" aria-label="Gym Souq"><img src="img/logo-mark.png" alt="" width="192" height="192" loading="lazy"><span aria-hidden="true">Gym <b>Souq</b></span></div>
   <div class="text">
-    <p class="eyebrow"><span class="ar">قريباً على Google Play و App Store</span><span class="en">Coming soon to Google Play and the App Store</span></p>
-    <h2 id="wl-h"><span class="ar">تابعنا واستعد للإطلاق</span><span class="en">Get ready for launch</span></h2>
-    <p class="lead"><span class="ar">سجّل بياناتك، وأول ما Gym Souq ينزل على المتاجر هتكون من أول الناس اللي يوصلهم الخبر.</span><span class="en">Leave your details and be among the first to hear when Gym Souq reaches the stores.</span></p>
+    <p class="eyebrow"><span class="ar">قريباً على آيفون</span><span class="en">Coming soon to iPhone</span></p>
+    <h2 id="wl-h"><span class="ar">معاك آيفون؟ هنبلّغك أول ما ينزل</span><span class="en">On iPhone? We will tell you when it is ready</span></h2>
+    <p class="lead"><span class="ar">سجّل بياناتك، وأول ما Gym Souq ينزل على آيفون هتكون من أول الناس اللي يوصلهم الخبر.</span><span class="en">Leave your details and be among the first to hear when Gym Souq reaches iPhone.</span></p>
   </div>
   <form class="card" id="wl-form" novalidate>
     <div class="two">
@@ -539,7 +539,7 @@ footer a:hover{color:var(--text);text-decoration:underline}
 /* «جرّب التطبيق» buttons: on a phone they open the store when the app is public there,
    otherwise the web app. Flip the flags on launch day — nothing else changes. */
 var STORES={
-  android:{live:false,url:'https://play.google.com/store/apps/details?id=com.gymhub.b2b'},
+  android:{live:true,url:'https://play.google.com/store/apps/details?id=com.gymhub.b2b'},
   ios:{live:false,url:''} /* App Store link once the app is approved, e.g. https://apps.apple.com/app/id0000000000 */
 };
 (function(){
