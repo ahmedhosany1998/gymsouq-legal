@@ -178,6 +178,8 @@ html[lang=ar] .wl input[dir=ltr]{text-align:right}
 .wl .hp{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wl form .btn{min-height:56px;font-size:17px}
 .wl form .btn[disabled]{opacity:.6;cursor:wait}
+.wl .ok-mail{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-size:14px;line-height:22px;cursor:pointer}
+.wl .ok-mail input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
 .wl .msg{font-size:15px;line-height:24px;text-align:center}
 .wl .msg:empty{display:none}
 .wl .msg.ok{color:var(--accent)}.wl .msg.err{color:var(--err)}
@@ -475,9 +477,10 @@ footer a:hover{color:var(--text);text-decoration:underline}
       </div>
     </fieldset>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="ok-mail"><input type="checkbox" name="email_optin" value="yes"><span><span class="ar">أوافق أستلم إيميلات من Gym Souq فيها خطوات البداية ونصايح الاستخدام. أقدر ألغي الاشتراك في أي وقت. (اختياري)</span><span class="en">I agree to get emails from Gym Souq with getting-started steps and tips. I can unsubscribe at any time. (Optional)</span></span></label>
     <button class="btn primary" type="submit"><span class="ar">سجّلني</span><span class="en">Sign me up</span></button>
     <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-    <p class="fine"><span class="ar">هنستخدم بياناتك عشان نبلّغك بالإطلاق بس. التفاصيل في <a href="privacy-policy.html">سياسة الخصوصية</a>.</span><span class="en">We only use your details to tell you about the launch. See the <a href="privacy-policy.html">privacy policy</a>.</span></p>
+    <p class="fine"><span class="ar">هنستخدم بياناتك عشان نبلّغك بالإطلاق، ومش هنبعتلك إيميلات تانية غير لو وافقت فوق. التفاصيل في <a href="privacy-policy.html">سياسة الخصوصية</a>.</span><span class="en">We use your details to tell you about the launch. We only send other emails if you agree above. See the <a href="privacy-policy.html">privacy policy</a>.</span></p>
   </form>
 </div></section>
 
@@ -568,6 +571,7 @@ var STORES={
     var body=new URLSearchParams();
     ['name','email','phone','city','role'].forEach(function(k){body.append(k,(d.get(k)||'').trim())});
     body.append('lang',h.lang);
+    body.append('email_optin',f.elements.email_optin.checked?'yes':'no');
     var b=f.querySelector('button[type=submit]');b.disabled=true;say(t('بنسجّلك…','Signing you up…'));
     fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
       f.reset();say(t('تمام! اتسجّلت، وهيوصلك إيميل ترحيب دلوقتي.','Done! You are on the list. A welcome email is on its way.'),'ok');
