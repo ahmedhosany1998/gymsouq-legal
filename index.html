@@ -462,7 +462,7 @@ footer a:hover{color:var(--text);text-decoration:underline}
     <div class="two">
       <label class="f"><span><span class="ar">الاسم</span><span class="en">Name</span></span><input name="name" required maxlength="80" autocomplete="name"></label>
       <label class="f"><span><span class="ar">الإيميل</span><span class="en">Email</span></span><input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
-      <label class="f"><span><span class="ar">الموبايل (اختياري)</span><span class="en">Mobile (optional)</span></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" inputmode="tel"></label>
+      <label class="f"><span><span class="ar">الموبايل (واتساب)</span><span class="en">Mobile (WhatsApp)</span></span><input name="phone" type="tel" required maxlength="24" placeholder="+20 10 1234 5678" autocomplete="tel" dir="ltr" inputmode="tel"></label>
       <label class="f"><span><span class="ar">المدينة</span><span class="en">City</span></span><input name="city" maxlength="60" autocomplete="address-level2"></label>
     </div>
     <fieldset>
@@ -565,6 +565,9 @@ var STORES={
     if(d.get('website'))return; /* bot */
     if(!name){say(t('اكتب اسمك.','Please enter your name.'),'err');f.elements.name.focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say(t('اكتب إيميل صحيح.','Please enter a valid email.'),'err');f.elements.email.focus();return}
+    var tel=(d.get('phone')||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[^\d+]/g,'');
+    if(!/^\+?\d{9,15}$/.test(tel)){say(t('اكتب رقم موبايل صحيح. لو من بره مصر، ابدأ بكود البلد.','Enter a valid mobile number. Outside Egypt, start with the country code.'),'err');f.elements.phone.focus();return}
+    d.set('phone',tel);
     var body=new URLSearchParams();
     ['name','email','phone','city','role'].forEach(function(k){body.append(k,(d.get(k)||'').trim())});
     body.append('lang',h.lang);
