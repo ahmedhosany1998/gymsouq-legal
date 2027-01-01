@@ -28,12 +28,12 @@ a{color:#0b5cad}
 
 <h2>1. البيانات التي نجمعها</h2>
 <ul>
-<li>بيانات الحساب: البريد الإلكتروني، كلمة المرور (تُخزَّن مشفّرة "hash" لدى مزود المصادقة ولا نطّلع عليها)، الاسم، رقم الموبايل (مطلوب عند إنشاء الحساب في الإصدارات الجديدة، ولا يظهر لباقي المستخدمين).</li>
+<li>بيانات الحساب: البريد الإلكتروني، كلمة المرور (تُخزَّن مشفّرة "hash" لدى مزود المصادقة ولا نطّلع عليها)، الاسم، رقم الموبايل (مطلوب في أول خطوة من إنشاء الحساب في الإصدارات الجديدة، ونحفظه حتى لو لم تكمل تأكيد البريد لنساعدك على إكمال التسجيل، ولا يظهر لباقي المستخدمين).</li>
 <li>بيانات الشركة: اسم الشركة، المدينة، ونوع حساب المشتري (جيم أو مشترٍ عادي).</li>
 <li>بيانات توثيق من إصدارات سابقة: أوقفنا توثيق الشركات، والإصدارات الجديدة من التطبيق لا تطلب السجل التجاري ولا البطاقة الضريبية. إذا أرسلت أرقامها أو مستنداتها من إصدار سابق، فهي محفوظة لدينا حتى تحذف حسابك أو تطلب حذفها عبر البريد الإلكتروني.</li>
 <li>المحتوى الذي تنشئه: المنتجات وصورها ومواصفاتها وأسعارها، وطلبات عروض الأسعار (RFQ)، والعروض، وأوامر الشراء.</li>
 <li>الرسائل: محادثات التطبيق بين المستخدمين، بما فيها الصور والفيديوهات والرسائل الصوتية التي تختار إرسالها.</li>
-<li>ملف الفني (لحساب الفني): فرد أو شركة، التخصصات، الماركات التي يعمل عليها، المحافظات التي يغطيها، سنوات الخبرة، رسوم الزيارة، نبذة، وحالة التوفر.</li>
+<li>ملف الفني (لحساب الفني): فرد أو شركة، التخصصات، الماركات التي يعمل عليها، المحافظات التي يغطيها، سنوات الخبرة، رسوم الزيارة، نبذة، وحالة التوفر، وصور وفيديوهات شغله التي يختار إضافتها.</li>
 <li>طلبات الصيانة: الجهاز والماركة، وصف العطل، درجة الاستعجال، المحافظة والمنطقة التي تكتبها، وصور العطل. وعروض الفنيين (رسوم الزيارة، تقدير الإصلاح، موعد الوصول، ملاحظات)، والتقييمات والتعليقات بعد انتهاء الزيارة.</li>
 <li>الشكاوى على طلبات الصيانة: سبب الشكوى، والتفاصيل والصور التي ترسلها، ورسائلك مع فريق الدعم، وقرار الدعم. لكل طلب صيانة ولكل شكوى رقم نرجع إليه.</li>
 <li>مستوى الفني (برونزي، فضي، ذهبي، بلاتيني): نحسبه من عدد العملاء الذين قيّموا شغله داخل التطبيق ومتوسط تقييمه.</li>
@@ -54,7 +54,7 @@ a{color:#0b5cad}
 </ul>
 
 <h2>3. الكاميرا والصور والميكروفون</h2>
-<p>نطلب إذن الكاميرا أو الصور فقط عندما تختار إرفاق صورة أو فيديو (صورة منتج، صورة عطل، صورة في المجتمع، صورة مع شكوى، أو صورة وفيديو في المحادثة). لا نصل إلى معرض الصور بخلاف ما تختاره بنفسك.</p>
+<p>نطلب إذن الكاميرا أو الصور فقط عندما تختار إرفاق صورة أو فيديو (صورة منتج، صورة عطل، صورة في المجتمع، صورة مع شكوى، صورة أو فيديو من شغل الفني، أو صورة وفيديو في المحادثة). لا نصل إلى معرض الصور بخلاف ما تختاره بنفسك.</p>
 <p>نطلب إذن الميكروفون فقط عندما تضغط على زر تسجيل رسالة صوتية في المحادثة. التسجيل يتم وأنت ضاغط على الزر فقط، ولا يُرسل إلا إذا اخترت إرساله. لا نسجّل أي صوت في الخلفية.</p>
 
 <h2>4. كيف نستخدم البيانات</h2>
@@ -87,7 +87,7 @@ a{color:#0b5cad}
 <p>لإيصال إشعارات الموبايل، يمرّ رمز الإشعارات ونص الإشعار (العنوان وجزء قصير من المحتوى، مثل اسم المرسل وبداية الرسالة) عبر خدمة إشعارات Expo، ثم Firebase Cloud Messaging من Google على Android أو خدمة إشعارات Apple على iOS. هذه الجهات تعالج البيانات لإيصال الإشعار فقط.</p>
 
 <h2>6. التخزين والأمان</h2>
-<p>تُخزَّن البيانات على خوادم Supabase في فرانكفورت (الاتحاد الأوروبي). تُنقل البيانات بين التطبيق والخوادم عبر اتصال مشفّر (HTTPS). ملفات المحادثة وصور الشكاوى وأي مستندات توثيق سابقة محفوظة في مساحة خاصة، ولا تُفتح إلا بروابط مؤقتة لأصحاب الحق فقط. لا توجد وسيلة آمنة بنسبة 100%، لكننا نبذل جهداً معقولاً لحمايتها.</p>
+<p>تُخزَّن البيانات على خوادم Supabase في فرانكفورت (الاتحاد الأوروبي). تُنقل البيانات بين التطبيق والخوادم عبر اتصال مشفّر (HTTPS). ملفات المحادثة وصور الشكاوى وأي مستندات توثيق سابقة محفوظة في مساحة خاصة، ولا تُفتح إلا بروابط مؤقتة لأصحاب الحق فقط. أما صور المنتجات وصور وفيديوهات شغل الفني فهي معروضة للعامة، ويمكن لمن لديه رابطها فتحها، فلا تضع فيها بيانات شخصية. لا توجد وسيلة آمنة بنسبة 100%، لكننا نبذل جهداً معقولاً لحمايتها.</p>
 
 <h2>7. الاحتفاظ بالبيانات والحذف</h2>
 <p>يمكنك حذف حسابك من داخل التطبيق: شاشة الحساب ثم "حذف الحساب"، أو بطلب عبر البريد الإلكتروني. تُحذف بياناتك خلال 30 يوماً، بما فيها ملف الفني وطلبات الصيانة والعروض والتقييمات وسجل الأجهزة ومشاركاتك في المجتمع والملفات التي أرسلتها في المحادثات والشكاوى التي قدمتها، عدا الطلبات التي تمت مع شركات أخرى، فنحتفظ بها (ببيانات الشركة كما كانت وقت الطلب) لأنها جزء من سجلات الطرف الآخر المحاسبية والقانونية، ولا تُستخدم لغير ذلك. إذا كانت هناك شكوى قدمها شخص آخر عنك، فتبقى لدى الدعم من غير اسمك ولا رسائلك. ونحتفظ بسبب حذف الحساب من غير اسمك ولا بريدك الإلكتروني. ويمكن للفني حذف ملف الفني فقط مع بقاء حسابه؛ في هذه الحالة تبقى تقييماته وسجل شغله مرتبطة بحسابه وتظهر مرة أخرى إذا أنشأ ملفاً جديداً. التفاصيل في صفحة <a href="delete-account.html">حذف الحساب</a>.</p>
@@ -114,12 +114,12 @@ a{color:#0b5cad}
 
 <h2>1. Data we collect</h2>
 <ul>
-<li>Account data: email address, password (stored hashed by the authentication provider; we cannot read it), name, mobile number (required when creating an account in new versions, and not shown to other users).</li>
+<li>Account data: email address, password (stored hashed by the authentication provider; we cannot read it), name, mobile number (required in the first step of creating an account in new versions; we keep it even if you do not finish confirming your email, so we can help you complete the sign-up; it is not shown to other users).</li>
 <li>Company data: company name, city, and the kind of buyer account (gym or ordinary buyer).</li>
 <li>Verification data from earlier versions: we have stopped verifying companies, and new versions of the app do not ask for a commercial register or tax card. If you sent these numbers or documents from an earlier version, we keep them until you delete your account or ask us by email to delete them.</li>
 <li>Content you create: product listings, photos, specifications and prices, RFQs, quotes and purchase orders.</li>
 <li>Messages: in-app chat between users, including photos, videos and voice notes you choose to send.</li>
-<li>Technician profile (technician accounts): individual or company, specialties, brands worked on, governorates covered, years of experience, visit fee, bio and availability.</li>
+<li>Technician profile (technician accounts): individual or company, specialties, brands worked on, governorates covered, years of experience, visit fee, bio, availability, and photos and videos of their work that they choose to add.</li>
 <li>Maintenance requests: equipment and brand, problem description, urgency, the governorate and area you type, and photos of the fault. Technician offers (visit fee, repair estimate, arrival time, notes), and ratings and comments after a visit.</li>
 <li>Complaints about maintenance jobs: the reason, the details and photos you send, your messages with our support team, and the support decision. Every maintenance request and every complaint has a reference number.</li>
 <li>Technician rank (bronze, silver, gold, platinum): we calculate it from the number of clients who rated the technician's work in the app and the average rating.</li>
@@ -140,7 +140,7 @@ a{color:#0b5cad}
 </ul>
 
 <h2>3. Camera, photos and microphone</h2>
-<p>We ask for camera or photo access only when you choose to attach a photo or video (a product photo, a fault photo, a community photo, a photo with a complaint, or a photo or video in chat). We do not access your photo library beyond what you select.</p>
+<p>We ask for camera or photo access only when you choose to attach a photo or video (a product photo, a fault photo, a community photo, a photo with a complaint, a photo or video of a technician's work, or a photo or video in chat). We do not access your photo library beyond what you select.</p>
 <p>We ask for microphone access only when you tap the record button for a voice note in chat. Recording happens only while you record, and the voice note is sent only if you choose to send it. We never record audio in the background.</p>
 
 <h2>4. How we use data</h2>
@@ -173,7 +173,7 @@ a{color:#0b5cad}
 <p>To deliver push notifications, the notification token and the notification text (a title and a short part of the content, such as the sender's name and the start of a message) pass through the Expo push service, then Google's Firebase Cloud Messaging on Android or the Apple Push Notification service on iOS. They process this data only to deliver the notification.</p>
 
 <h2>6. Storage and security</h2>
-<p>Data is stored on Supabase servers in Frankfurt (EU). Data is encrypted in transit (HTTPS). Chat files, complaint photos and any earlier verification documents are kept in private storage and open only through short-lived links for the people allowed to see them. No method is 100% secure, but we take reasonable steps to protect it.</p>
+<p>Data is stored on Supabase servers in Frankfurt (EU). Data is encrypted in transit (HTTPS). Chat files, complaint photos and any earlier verification documents are kept in private storage and open only through short-lived links for the people allowed to see them. Product photos and the photos and videos of a technician's work are public: anyone with the link can open them, so do not put personal data in them. No method is 100% secure, but we take reasonable steps to protect it.</p>
 
 <h2>7. Retention and deletion</h2>
 <p>You can delete your account in the app: Account screen, then Delete account, or by emailing us. Your data is deleted within 30 days, including your technician profile, maintenance requests, offers, ratings, equipment log, community posts the files you sent in chats and the complaints you made, except orders already placed with other companies, which we keep (with the company details captured at the time of the order) because they are part of the other party's accounting and legal records; they are not used for anything else. A complaint someone else made about you stays with support without your name or messages. We keep the reason for deleting an account without your name or email. A technician can also delete only the technician profile and keep the account; ratings and job history then stay linked to the account and appear again if a new profile is created. See the <a href="delete-account.html">Delete account</a> page.</p>
